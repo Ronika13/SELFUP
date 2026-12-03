@@ -1,0 +1,3278 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7566B3">
+  
+<!-- SELF UP PWA -->
+<link rel="manifest" href="./manifest.json">
+
+<meta name="description" content="SELF UP | سلف‌آپ؛ همراه هوشمند رشد نوجوان، خودشناسی، سلامت روان و توسعه مهارت‌های زندگی.">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SELF UP">
+  <title>SELF UP | سلف‌آپ — خودت را بشناس، رشد کن، مسیرت را بساز</title>
+  <script>
+    // جلوگیری از چشمک‌زدن تم هنگام بارگذاری اولیه
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('selfup_v1_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --primary: #7566B3;
+      --primary-hover: #6253A0;
+      --primary-soft: rgba(117, 102, 179, 0.12);
+      --secondary: #69B8A7;
+      --secondary-soft: rgba(105, 184, 167, 0.14);
+      --accent: #F0B978;
+      --accent-soft: rgba(240, 185, 120, 0.18);
+      --warning: #E58C91;
+      --warning-soft: rgba(229, 140, 145, 0.15);
+      --success: #55A995;
+      --success-soft: rgba(85, 169, 149, 0.15);
+      --bg: #F8F7FC;
+      --surface: #FFFFFF;
+      --surface-2: #F1EFF9;
+      --text: #1F1D2B;
+      --text-muted: #5E5B73;
+      --border: #E2DFF0;
+      --shadow: 0 6px 20px rgba(31, 29, 43, 0.05);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --sidebar-width: 260px;
+      --bottom-nav-height: 68px;
+    }
+
+    html.dark {
+      --primary: #8D7FD1;
+      --primary-hover: #9E91DF;
+      --primary-soft: rgba(141, 127, 209, 0.16);
+      --secondary: #74C7B5;
+      --secondary-soft: rgba(116, 199, 181, 0.15);
+      --accent: #F3C389;
+      --accent-soft: rgba(243, 195, 137, 0.16);
+      --warning: #EC9A9F;
+      --warning-soft: rgba(236, 154, 159, 0.16);
+      --success: #63B9A4;
+      --success-soft: rgba(99, 185, 164, 0.16);
+      --bg: #191824;
+      --surface: #232132;
+      --surface-2: #2C2A3E;
+      --text: #F2F1F8;
+      --text-muted: #ABA7C0;
+      --border: #36334B;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Helpers */
+    h1, h2, h3, h4 {
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    h1 { font-size: 1.45rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.05rem; }
+
+    .text-muted { color: var(--text-muted); }
+    .text-sm { font-size: 0.86rem; }
+    .text-xs { font-size: 0.78rem; }
+    .font-bold { font-weight: 700; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mt-3 { margin-top: 1.5rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .mb-3 { margin-bottom: 1.5rem; }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      display: none;
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .main-wrapper {
+        margin-right: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+        padding-bottom: 2rem !important;
+      }
+      .bottom-nav { display: none !important; }
+      .mobile-more-drawer { display: none !important; }
+    }
+
+    .main-wrapper {
+      width: 100%;
+      padding-bottom: calc(var(--bottom-nav-height) + 1.5rem);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-compact {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 960px) {
+      .brand-compact { display: none; }
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-right: auto;
+    }
+
+    /* Main Content Container */
+    .content-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .content-container { padding: 1.5rem; }
+    }
+
+    /* Navigation Items */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.72rem 0.9rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: right;
+      transition: background 0.15s, color 0.15s;
+      min-height: 44px;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: var(--bottom-nav-height);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 45;
+      padding: 0.25rem;
+    }
+
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      min-height: 48px;
+      padding: 0.2rem;
+    }
+
+    .bnav-btn.active {
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--primary-soft);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--secondary-soft);
+      color: var(--text);
+      border-color: var(--secondary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-2); }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      color: var(--text);
+      border-color: var(--warning);
+    }
+
+    .btn-danger {
+      background: #c94a53;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-secondary { background: var(--secondary-soft); color: var(--success); }
+    .badge-accent { background: var(--accent-soft); color: #9c621d; }
+    html.dark .badge-accent { color: var(--accent); }
+    .badge-warning { background: var(--warning-soft); color: #b5454d; }
+    html.dark .badge-warning { color: var(--warning); }
+
+    /* Forms */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .input-error {
+      border-color: var(--warning) !important;
+    }
+
+    .error-text {
+      color: #c94a53;
+      font-size: 0.8rem;
+      display: none;
+    }
+    html.dark .error-text { color: var(--warning); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 0.55rem 0.95rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Notice / Alert Banners */
+    .notice {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border-right: 4px solid var(--primary);
+      background: var(--surface-2);
+      font-size: 0.86rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .notice-warning {
+      border-right-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .notice-success {
+      border-right-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    /* Chips / Selectable Pills */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      min-height: 38px;
+      transition: all 0.15s;
+    }
+
+    .chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 14, 24, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.35rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: calc(100vw - 2rem);
+    }
+
+    .toast {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--success);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast.error { border-right-color: var(--warning); }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--surface-2);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border);
+    }
+
+    /* Canvas Chart Wrapper */
+    .chart-box {
+      width: 100%;
+      height: 220px;
+      position: relative;
+    }
+
+    .chart-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Print Styles */
+    @media print {
+      .sidebar, .topbar, .bottom-nav, .no-print { display: none !important; }
+      .main-wrapper { margin: 0 !important; width: 100% !important; padding: 0 !important; }
+      .card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+    }
+
+    .hidden { display: none !important; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .flex-wrap { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Live Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="منوی اصلی">
+      <div style="display:flex; align-items:center; gap:0.75rem; padding:0.25rem 0.5rem;">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8L21 9L16.5 14L17.5 20L12 17L6.5 20L7.5 14L3 9L9 8L12 2Z"/></svg>
+        </div>
+        <div>
+          <div class="font-bold" style="font-size:1.1rem; color:var(--primary);">SELF UP | سلف‌آپ</div>
+          <div class="text-xs text-muted">همراه هوشمند رشد نوجوان</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-list" id="desktop-nav-list">
+          <li><button type="button" class="nav-btn active" data-route="home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>خانه من</span>
+          </button></li>
+          <li><button type="button" class="nav-btn" data-route="mood">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>حال من</span>
+          </button></li>
+          <li><button type="button" class="nav-btn" data-route="self">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>خودشناسی</span>
+          </button></li>
+          <li><button type="button" class="nav-btn" data-route="skills">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>مهارت‌های زندگی</span>
+          </button></li>
+          <li><button type="button" class="nav-btn" data-route="talent">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>استعداد و آینده</span>
+          </button></li>
+          <li><button type="button" class="nav-btn" data-route="library">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>کتابخانه علمی</span>
+          </button></li>
+          <li><button type="button" class="nav-btn" data-route="progress">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>پیشرفت من</span>
+          </button></li>
+          <li><button type="button" class="nav-btn" data-route="settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>تنظیمات و داده</span>
+          </button></li>
+        </ul>
+      </nav>
+
+      <div style="margin-top:auto; padding-top:1rem; border-top:1px solid var(--border);">
+        <button type="button" id="sidebar-safety-btn" class="btn btn-warning btn-sm" style="width:100%;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>راهنمای حمایت فوری</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="brand-compact">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L15 8L21 9L16.5 14L17.5 20L12 17L6.5 20L7.5 14L3 9L9 8L12 2Z"/></svg>
+          </div>
+          <div>
+            <div class="font-bold" style="font-size:0.98rem; color:var(--primary);">SELF UP</div>
+            <div class="text-xs text-muted" id="header-age-badge">سلف‌آپ</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge badge-secondary text-xs" id="persian-date-display" title="تاریخ امروز"></span>
+          <button type="button" id="top-safety-btn" class="btn btn-warning btn-sm" aria-label="دریافت کمک و حمایت فوری">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>حمایت</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="تغییر حالت روشن و تاریک">
+            <svg id="theme-icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="theme-icon-sun" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content -->
+      <main id="app-content" class="content-container" role="main" tabindex="-1">
+        <div class="empty-state">در حال آماده‌سازی فضای شخصی شما...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="ناوبری پایین صفحه">
+    <button type="button" class="bnav-btn active" data-route="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>خانه</span>
+    </button>
+    <button type="button" class="bnav-btn" data-route="mood">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>حال من</span>
+    </button>
+    <button type="button" class="bnav-btn" data-route="self">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>خودشناسی</span>
+    </button>
+    <button type="button" class="bnav-btn" data-route="skills">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>مهارت‌ها</span>
+    </button>
+    <button type="button" class="bnav-btn" id="mobile-more-btn" aria-expanded="false" aria-controls="mobile-more-modal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>بیشتر</span>
+    </button>
+  </nav>
+
+  <!-- Mobile More Menu Modal -->
+  <div id="mobile-more-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="more-menu-title">
+    <div class="modal-box">
+      <div class="flex-between mb-2">
+        <h2 id="more-menu-title">سایر بخش‌های سلف‌آپ</h2>
+        <button type="button" class="icon-btn" data-close-modal="mobile-more-modal" aria-label="بستن منو">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="grid grid-2">
+        <button type="button" class="btn btn-outline" data-route="talent" data-close-modal="mobile-more-modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>استعداد و آینده</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-route="library" data-close-modal="mobile-more-modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>کتابخانه علمی</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-route="progress" data-close-modal="mobile-more-modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>پیشرفت من</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-route="settings" data-close-modal="mobile-more-modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>تنظیمات</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding Modal -->
+  <div id="onboarding-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+    <div class="modal-box">
+      <div class="flex-between mb-1">
+        <span class="badge badge-primary">شروع مسیر شخصی</span>
+        <span class="text-xs text-muted">حریم خصوصی محفوظ است</span>
+      </div>
+      <h2 id="onboard-title">به SELF UP (سلف‌آپ) خوش آمدی</h2>
+      <p class="text-sm text-muted mt-1 mb-2">«خودت را بشناس، رشد کن، مسیرت را بساز.»<br>برای تنظیم محتوا متناسب با سن تو، اطلاعات زیر را وارد کن. نیازی به نام واقعی، شماره تماس یا آدرس نیست.</p>
+
+      <form id="onboarding-form" novalidate>
+        <div class="form-group">
+          <label for="ob-nickname">نام مستعار (اختیاری)</label>
+          <input type="text" id="ob-nickname" maxlength="25" placeholder="مثلاً: کاوشگر، آریا، ستاره...">
+        </div>
+
+        <div class="form-group">
+          <label for="ob-age">گروه سنی (ضروری) *</label>
+          <select id="ob-age" required>
+            <option value="">انتخاب گروه سنی...</option>
+            <option value="12-14">۱۲ تا ۱۴ سال (نوجوانی آغازین)</option>
+            <option value="15-16">۱۵ تا ۱۶ سال (نوجوانی میانی)</option>
+            <option value="17-18">۱۷ تا ۱۸ سال (نوجوانی پایانی)</option>
+          </select>
+          <div class="error-text" id="ob-age-error">لطفاً گروه سنی خود را انتخاب کن تا محتوای مناسب سن تو نمایش داده شود.</div>
+        </div>
+
+        <div class="form-group">
+          <label>علایق اولیه (اختیاری - چند انتخاب مجاز است)</label>
+          <div class="chip-group" id="ob-interests">
+            <button type="button" class="chip" data-val="خودشناسی و روان">خودشناسی و روان</button>
+            <button type="button" class="chip" data-val="مدیریت استرس و هیجان">مدیریت استرس و هیجان</button>
+            <button type="button" class="chip" data-val="اعتمادبه‌نفس">اعتمادبه‌نفس</button>
+            <button type="button" class="chip" data-val="روابط و دوستی سالم">روابط و دوستی سالم</button>
+            <button type="button" class="chip" data-val="تمرکز و درس‌خواندن">تمرکز و درس‌خواندن</button>
+            <button type="button" class="chip" data-val="کشف استعداد و آینده">کشف استعداد و آینده</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ob-goal">یک هدف کوتاه برای این ماه (اختیاری)</label>
+          <input type="text" id="ob-goal" maxlength="80" placeholder="مثلاً: روزی ۱۰ دقیقه مطالعه عمیق یا شناخت احساساتم">
+        </div>
+
+        <div class="notice mb-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>توافق‌نامه ایمنی و حریم خصوصی:</strong> تمامی یادداشت‌ها و نتایج آزمون‌های تو فقط روی دستگاه خودت ذخیره می‌شوند. سلف‌آپ ابزار آموزشی و خودشناسی است و جایگزین روان‌شناس یا پزشک نیست.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label style="display:flex; align-items:flex-start; gap:0.5rem; cursor:pointer; font-weight:400;">
+            <input type="checkbox" id="ob-consent" style="width:20px; height:20px; margin-top:2px; flex-shrink:0;">
+            <span>شرایط استفاده متناسب با سن و ذخیره محلی داده‌ها را می‌پذیرم (برای زیر ۱۸ سال مشورت با والدین توصیه می‌شود).</span>
+          </label>
+          <div class="error-text" id="ob-consent-error">برای ادامه لطفاً پذیرش شرایط استفاده را تأیید کن.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">ورود به فضای شخصی من</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Safety & Crisis Modal -->
+  <div id="safety-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="safety-title">
+    <div class="modal-box">
+      <div class="flex-between mb-2">
+        <h2 id="safety-title" style="color:var(--primary);">راهنمای حمایت و ایمنی نوجوان</h2>
+        <button type="button" class="icon-btn" data-close-modal="safety-modal" aria-label="بستن پنجره حمایت">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="notice notice-warning mb-2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <strong>تو تنها نیستی:</strong> اگر احساس فشار شدید، ناامیدی عمیق، افکار آسیب به خود یا خطر فوری داری، لطفاً همین الان با یک بزرگسال مورد اعتماد (والدین، مشاور مدرسه) یا خدمات تخصصی تماس بگیر.
+        </div>
+      </div>
+      <div class="card mb-2" style="background:var(--surface-2);">
+        <h3>مسیرهای دریافت کمک تخصصی (ایران)</h3>
+        <ul style="padding-right:1.25rem; margin-top:0.5rem;" class="text-sm">
+          <li><strong>اورژانس اجتماعی (سازمان بهزیستی):</strong> شماره تلفن <strong>۱۲۳</strong> (رایگان و شبانه‌روزی)</li>
+          <li><strong>خط ملی نماد (نظام مراقبت اجتماعی دانش‌آموزان):</strong> شماره <strong>۱۵۷۰</strong></li>
+          <li><strong>صدای مشاور بهزیستی:</strong> شماره <strong>۱۴۸۰</strong> (مشاوره تلفنی رایگان)</li>
+          <li><strong>اورژانس فوریت‌های پزشکی:</strong> شماره <strong>۱۱۵</strong> یا پلیس <strong>۱۱۰</strong> در خطر فوری</li>
+        </ul>
+      </div>
+      <p class="text-xs text-muted mb-2">یادآوری اخلاقی: SELF UP یک پلتفرم آموزشی و خودشناسی مبتنی بر شواهد است و تشخیص پزشکی یا روان‌شناختی ارائه نمی‌دهد.</p>
+      <button type="button" class="btn btn-primary" style="width:100%;" data-close-modal="safety-modal">متوجه شدم</button>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box" style="max-width:420px;">
+      <h3 id="confirm-title">تأیید عملیات</h3>
+      <p id="confirm-message" class="text-sm text-muted mt-1 mb-3"></p>
+      <div class="flex-between">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-outline" style="flex:1;">انصراف</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger" style="flex:1;">تأیید و اجرا</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Detail Modal (for Library / Exercises / Scenarios) -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="flex-between mb-2">
+        <h2 id="detail-modal-title">جزئیات</h2>
+        <button type="button" class="icon-btn" data-close-modal="detail-modal" aria-label="بستن پنجره">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      /* ==========================================================================
+         1. UTILITY & PERSIAN DATE / NUMBER HELPERS
+         ========================================================================== */
+      const toPersianDigits = (val) => {
+        if (val === null || val === undefined) return '';
+        const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(val).replace(/\d/g, d => persian[Number(d)]);
+      };
+
+      const getPersianDate = (dateObj = new Date()) => {
+        try {
+          return new Intl.DateTimeFormat('fa-IR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          }).format(dateObj);
+        } catch (e) {
+          return toPersianDigits(dateObj.toLocaleDateString('fa-IR'));
+        }
+      };
+
+      const getShortPersianDate = (dateObj = new Date()) => {
+        try {
+          return new Intl.DateTimeFormat('fa-IR', {
+            month: '2-digit',
+            day: '2-digit'
+          }).format(dateObj);
+        } catch (e) {
+          return toPersianDigits('امروز');
+        }
+      };
+
+      const sanitizeText = (str, maxLen = 500) => {
+        if (typeof str !== 'string') return '';
+        return str.trim().slice(0, maxLen);
+      };
+
+      const showToast = (msg, type = 'success') => {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = `toast ${type === 'error' ? 'error' : ''}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      };
+
+      const askConfirmation = (title, message) => {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('confirm-modal');
+          const titleEl = document.getElementById('confirm-title');
+          const msgEl = document.getElementById('confirm-message');
+          const okBtn = document.getElementById('confirm-ok-btn');
+          const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+          titleEl.textContent = title;
+          msgEl.textContent = message;
+          modal.classList.add('open');
+
+          const cleanup = (result) => {
+            modal.classList.remove('open');
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+            resolve(result);
+          };
+
+          okBtn.onclick = () => cleanup(true);
+          cancelBtn.onclick = () => cleanup(false);
+        });
+      };
+
+      /* ==========================================================================
+         2. STORAGE ENGINE (LocalStorage + IndexedDB v1)
+         ========================================================================== */
+      const LS_KEYS = {
+        THEME: 'selfup_v1_theme',
+        PROFILE: 'selfup_v1_profile',
+        BOOKMARKS: 'selfup_v1_bookmarks',
+        ACTIVE_TEST: 'selfup_v1_active_test'
+      };
+
+      const DB_NAME = 'SelfUpDB_v1';
+      const DB_VERSION = 1;
+      const STORES = ['moodLogs', 'assessments', 'exercises', 'goals', 'strengths'];
+      let dbInstance = null;
+
+      const initDB = () => {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            STORES.forEach(name => {
+              if (!db.objectStoreNames.contains(name)) {
+                db.createObjectStore(name, { keyPath: 'id' });
+              }
+            });
+          };
+          req.onsuccess = (e) => {
+            dbInstance = e.target.result;
+            resolve(dbInstance);
+          };
+          req.onerror = () => {
+            resolve(null);
+          };
+        });
+      };
+
+      const dbGetAll = (storeName) => {
+        return new Promise((resolve) => {
+          if (!dbInstance) {
+            try {
+              const raw = localStorage.getItem(`selfup_v1_fb_${storeName}`);
+              resolve(raw ? JSON.parse(raw) : []);
+            } catch (e) { resolve([]); }
+            return;
+          }
+          try {
+            const tx = dbInstance.transaction(storeName, 'readonly');
+            const store = tx.objectStore(storeName);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          } catch (e) { resolve([]); }
+        });
+      };
+
+      const dbPut = (storeName, item) => {
+        return new Promise((resolve, reject) => {
+          if (!dbInstance) {
+            try {
+              const key = `selfup_v1_fb_${storeName}`;
+              const list = JSON.parse(localStorage.getItem(key) || '[]');
+              const idx = list.findIndex(x => x.id === item.id);
+              if (idx >= 0) list[idx] = item; else list.push(item);
+              localStorage.setItem(key, JSON.stringify(list));
+              resolve(true);
+            } catch (e) { reject(e); }
+            return;
+          }
+          try {
+            const tx = dbInstance.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            const req = store.put(item);
+            req.onsuccess = () => resolve(true);
+            req.onerror = (e) => reject(e);
+          } catch (e) { reject(e); }
+        });
+      };
+
+      const dbDelete = (storeName, id) => {
+        return new Promise((resolve, reject) => {
+          if (!dbInstance) {
+            try {
+              const key = `selfup_v1_fb_${storeName}`;
+              const list = JSON.parse(localStorage.getItem(key) || '[]').filter(x => x.id !== id);
+              localStorage.setItem(key, JSON.stringify(list));
+              resolve(true);
+            } catch (e) { reject(e); }
+            return;
+          }
+          try {
+            const tx = dbInstance.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            const req = store.delete(id);
+            req.onsuccess = () => resolve(true);
+            req.onerror = (e) => reject(e);
+          } catch (e) { reject(e); }
+        });
+      };
+
+      const dbClearAll = async () => {
+        for (const s of STORES) {
+          localStorage.removeItem(`selfup_v1_fb_${s}`);
+          if (dbInstance) {
+            await new Promise((res) => {
+              const tx = dbInstance.transaction(s, 'readwrite');
+              tx.objectStore(s).clear().onsuccess = () => res();
+            });
+          }
+        }
+        Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+      };
+
+      /* ==========================================================================
+         3. SCIENTIFIC KNOWLEDGE BASE & CURRICULUM (EVIDENCE-BASED)
+         ========================================================================== */
+      const EMOTIONS = [
+        { id: 'calm', label: 'آرامش و تعادل', color: '#55A995', category: 'مثبت', tip: 'این لحظه آرامش را ثبت کن و ببین چه عواملی به ایجاد آن کمک کرده‌اند.' },
+        { id: 'joy', label: 'شادی و انگیزه', color: '#69B8A7', category: 'مثبت', tip: 'انرژی مثبتت را می‌توانی برای برداشتن یک قدم کوچک در هدف ماهانه‌ات استفاده کنی.' },
+        { id: 'anxiety', label: 'اضطراب و نگرانی', color: '#F0B978', category: 'تنش', tip: 'تکنیک تنفس جعبه‌ای (۴ ثانیه دم، ۴ ثانیه مکث، ۴ ثانیه بازدم) سیستم عصبی را آرام می‌کند.' },
+        { id: 'stress', label: 'استرس و فشار درسی', color: '#E58C91', category: 'تنش', tip: 'کار بزرگ را به بخش‌های ۱۵ دقیقه‌ای بشکن و فقط روی قدم اول تمرکز کن.' },
+        { id: 'anger', label: 'خشم و کلافگی', color: '#D97278', category: 'تنش', tip: 'مهارت STOP (توقف، یک نفس عمیق، مشاهده حس بدن، انتخاب آگاهانه) از واکنش عجولانه جلوگیری می‌کند.' },
+        { id: 'sadness', label: 'غم و دلتنگی', color: '#7566B3', category: 'درونی', tip: 'غم یک هیجان طبیعی انسانی است. خودشفقتی یعنی با خودت مثل یک دوست صمیمی مهربان باشی.' },
+        { id: 'lonely', label: 'احساس تنهایی / طردشدگی', color: '#8D7FD1', category: 'درونی', tip: 'ارتباط با یک دوست امن یا نوشتن افکار روی کاغذ به کاهش بار تنهایی کمک می‌کند.' }
+      ];
+
+      const ASSESSMENTS_DATA = [
+        {
+          id: 'self_values_1',
+          title: 'پرسشنامه ارزش‌ها، سبک تصمیم‌گیری و خودارزیابی',
+          meta: {
+            purpose: 'کمک به نوجوان برای شناسایی ارزش‌های محوری، سبک مواجهه با چالش‌ها و نگرش رشد',
+            ageGroup: '۱۲ تا ۱۸ سال (تنظیم‌شده در سه سطح سنی)',
+            source: 'پرسشنامه خودارزیابی اختصاصی SELF UP، غیرتشخیصی و نیازمند اعتبارسنجی (مبتنی بر چارچوب ACT و Growth Mindset)',
+            questionsCount: 6,
+            scoring: 'مقیاس لیکرت ۱ تا ۵ (کاملاً مخالفم تا کاملاً موافقم)',
+            validity: 'طراحی‌شده بر پایه سازه‌های نظری کارول دوک (نگرش رشد) و استیون هیز (عمل مبتنی بر ارزش‌ها)؛ فاقد هنجار بالینی.',
+            limitation: 'این ابزار تشخیص روان‌پزشکی یا برچسب قطعی شخصیت نیست و تنها بازتابی از نگرش فعلی توست.'
+          },
+          questions: [
+            { id: 'q1', dim: 'growth', text: 'وقتی در درسی یا مهارتی اشتباه می‌کنم، فکر می‌کنم با تمرین می‌توانم یاد بگیرم.' },
+            { id: 'q2', dim: 'values', text: 'حتی اگر دوستانم نظر متفاوتی داشته باشند، سعی می‌کنم بر اساس چیزهایی که برایم مهم است تصمیم بگیرم.' },
+            { id: 'q3', dim: 'emotion', text: 'وقتی عصبانی یا مضطرب می‌شوم، می‌توانم قبل از واکنش نشان دادن کمی مکث کنم.' },
+            { id: 'q4', dim: 'compassion', text: 'اگر کارم عالی پیش نرود، به جای سرزنش شدید خودم، سعی می‌کنم ببینم چه چیزی یاد گرفتم.' },
+            { id: 'q5', dim: 'autonomy', text: 'می‌توانم در موقعیت‌هایی که برایم مناسب نیست، محترمانه «نه» بگویم.' },
+            { id: 'q6', dim: 'curiosity', text: 'دوست دارم موضوعات یا مهارت‌های جدید را امتحان کنم، حتی اگر مطمئن نباشم در آن‌ها بهترین می‌شوم.' }
+          ]
+        },
+        {
+          id: 'talent_interests_1',
+          title: 'کاوشگر علایق، انگیزه‌ها و استعدادهای چندگانه',
+          meta: {
+            purpose: 'شناسایی حوزه‌های علاقه (تحلیلی، کلامی، هنری، اجتماعی، فنی و حرکتی) برای پیشنهاد فعالیت‌های اکتشافی',
+            ageGroup: '۱۲ تا ۱۸ سال',
+            source: 'پرسشنامه خودارزیابی اختصاصی SELF UP، غیرتشخیصی و نیازمند اعتبارسنجی (الهام‌گرفته از مدل رغبت‌سنجی هالند و نظریه خودمختاری)',
+            questionsCount: 6,
+            scoring: 'مقیاس ۱ تا ۵ میزان علاقه و اشتیاق در فعالیت‌های روزمره',
+            validity: 'ابزار غربالگری علایق آموزشی؛ تعیین‌کننده قطعی آینده شغلی نیست.',
+            limitation: 'علایق نوجوانان در حال رشد و تغییر است؛ این نتایج صرفاً نقطه شروعی برای تجربه عملی هستند.'
+          },
+          questions: [
+            { id: 't1', dim: 'تحلیلی و علمی', text: 'حل کردن معماها، کشف علت اتفاقات یا کار با اعداد و آزمایش‌های علمی برایم جذاب است.' },
+            { id: 't2', dim: 'هنری و خلاقانه', text: 'از طراحی، داستان‌نویسی، موسیقی، عکاسی یا خلق ایده‌های تازه لذت می‌برم.' },
+            { id: 't3', dim: 'اجتماعی و همدلانه', text: 'گوش دادن به حرف دیگران، کمک به دوستان و کار تیمی به من انرژی می‌دهد.' },
+            { id: 't4', dim: 'فنی و فناوری', text: 'ساختن وسایل، کار با نرم‌افزارها، کدنویسی یا یادگیری نحوه کار ابزارهای دیجیتال را دوست دارم.' },
+            { id: 't5', dim: 'کلامی و رهبری', text: 'ارائه مطلب، بحث منطقی، برنامه‌ریزی برای یک برنامه گروهی یا متقاعد کردن دیگران برایم جالب است.' },
+            { id: 't6', dim: 'ورزشی و حرکتی', text: 'فعالیت‌های بدنی، ورزش‌های گروهی یا انفرادی و چالش‌های مهارتی بدنی حال مرا بهتر می‌کند.' }
+          ]
+        }
+      ];
+
+      const SKILLS_MODULES = [
+        {
+          id: 'sk_assertiveness',
+          category: 'مهارت‌های اجتماعی و مرزبندی',
+          title: 'جرئت‌مندی و هنر «نه» گفتن محترمانه',
+          definition: 'جرئت‌مندی یعنی بیان صادقانه احساسات، نیازها و مرزهای شخصی با احترام به خود و دیگران، بدون پرخاشگری و بدون منفعل بودن.',
+          science: 'بر اساس نظریه یادگیری اجتماعی بندورا و آموزش مهارت‌های بین‌فردی DBT (مهارت DEAR MAN)، نوجوانانی که مرزهای سالم دارند، تاب‌آوری بالاتری در برابر فشار همسالان نشان می‌دهند.',
+          mechanism: 'ترس از طردشدگی باعث می‌شود مغز پاسخ «تسلیم» را انتخاب کند. تمرین جملات از پیش ساخته‌شده این اضطراب را کاهش می‌دهد.',
+          example: 'دوستت اصرار می‌کند تکلیفش را به جای او انجام دهی یا در جمعی شرکت کنی که با آن راحت نیستی.',
+          steps: [
+            '۱. توصیف بدون قضاوت موقعیت (الان وقت استراحت منه...)',
+            '۲. بیان احساس یا نظر با «من» (من با این کار راحت نیستم...)',
+            '۳. نه گفتن شفاف و کوتاه بدون عذرخواهی افراطی',
+            '۴. پیشنهاد جایگزین در صورت تمایل (ولی می‌تونیم بعداً با هم تمرین کنیم).'
+          ],
+          mistakes: 'عذرخواهی‌های طولانی، بهانه‌تراشی غیرواقعی یا پرخاشگری برای پنهان کردن اضطراب.',
+          whenSeekHelp: 'اگر در روابط با همسالان یا خانواده احساس تهدید، آزار مداوم یا ناتوانی شدید در دفاع از خود داری، با مشاور مدرسه گفت‌وگو کن.',
+          sources: 'Linehan, M. M. (2015). DBT Skills Training Manual; Bandura, A. Social Learning Theory.',
+          scenario: {
+            prompt: 'دوست صمیمی‌ات در گروه کلاسی پیام می‌دهد: «بیا امروز کلاس آخر رو نریم و بریم پاساژ، نترس چیزی نمیشه!» تو امتحان مهمی داری و نمی‌خواهی غیبت کنی. کدام پاسخ جرئت‌مندانه است؟',
+            options: [
+              { text: '«باشه حالا که تو میگی میام، ولش کن درس رو.»', feedback: 'این پاسخ منفعلانه است؛ نیاز و هدف خودت را به خاطر فشار همسالان نادیده گرفتی.', score: 1 },
+              { text: '«تو همیشه همین‌طوری هستی و می‌خوای من رو هم بدبخت کنی!»', feedback: 'این پاسخ پرخاشگرانه است و به جای بیان مرز تو، به دوستت حمله می‌کند.', score: 1 },
+              { text: '«ممنون که گفتی، ولی من برای امتحان فردا باید سر کلاس بمونم. آخر هفته می‌تونیم همو ببینیم.»', feedback: 'عالی! هم رابطه‌ات را محترمانه حفظ کردی، هم مرز و هدفت را شفاف گفتی.', score: 3 }
+            ]
+          }
+        },
+        {
+          id: 'sk_cbt_thoughts',
+          category: 'سلامت روان و تنظیم هیجان',
+          title: 'شناسایی خطاهای شناختی و بازنگری افکار (CBT)',
+          definition: 'افکار ما همیشه واقعیت مطلق نیستند؛ گاهی ذهن در شرایط استرس عینک‌های تحریف‌شده‌ای مثل «فاجعه‌سازی» یا «همه یا هیچ» به چشم می‌زند.',
+          science: 'در رویکرد شناختی-رفتاری (Aaron Beck)، نحوه تفسیر ما از یک رویداد، شدت هیجان ما را تعیین می‌کند نه خود رویداد به تنهایی.',
+          mechanism: 'مغز نوجوان در پردازش تهدیدهای اجتماعی بسیار حساس است و ممکن است یک نمره پایین یا سکوت یک دوست را نشانه شکست کامل تفسیر کند.',
+          example: 'در ارائه کلاسی تپق می‌زنی و فکر می‌کنی: «همه فهمیدن من چقدر بی‌عرضه‌ام و دیگه هیچ‌وقت موفق نمیشم.»',
+          steps: [
+            '۱. ثبت موقعیت و فکر خودکار (چه چیزی از ذهنم گذشت؟)',
+            '۲. نام‌گذاری خطای فکری (مثلاً: تعمیم افراطی یا ذهن‌خوانی)',
+            '۳. بررسی شواهد موافق و مخالف این فکر',
+            '۴. نوشتن یک فکر جایگزین و واقع‌بینانه (تپق زدن برای همه پیش میاد و به معنی بی‌عرضگی نیست).'
+          ],
+          mistakes: 'تلاش برای «مثبت‌اندیشی اجباری» به جای «واقع‌بینی متعادل».',
+          whenSeekHelp: 'اگر افکار منفی یا اضطراب بیش از دو هفته خواب، خوراک یا عملکرد روزانه‌ات را مختل کرده است، مراجعه به روان‌شناس ضروری است.',
+          sources: 'Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond; NIMH Teen Mental Health.',
+          scenario: {
+            prompt: 'به دوستت پیام دادی و دو ساعت است که پیام را دیده ولی جواب نداده است. ذهن تو می‌گوید: «حتماً از دستم ناراحته و دیگه دوستم نداره.» بهترین گام شناختی چیست؟',
+            options: [
+              { text: 'مدام پیام‌های پشت سر هم بفرستی تا ببینی چه شده.', feedback: 'این رفتار از اضطراب ناشی می‌شود و ممکن است فضا را متشنج کند.', score: 1 },
+              { text: 'بگویی: «این یک ذهن‌خوانی است؛ ممکن است سرش شلوغ باشد یا شارژش تمام شده باشد.»', feedback: 'دقیقاً! تو فرضیه ذهنی را از واقعیت جدا کردی و احتمالات دیگر را دیدی.', score: 3 },
+              { text: 'تصمیم بگیری برای همیشه با او قهر کنی.', feedback: 'این واکنش مبتنی بر تفکر «همه یا هیچ» است بدون بررسی واقعیت.', score: 1 }
+            ]
+          }
+        },
+        {
+          id: 'sk_focus_study',
+          category: 'رشد شناختی و یادگیری',
+          title: 'یادگیری فعال و مدیریت توجه بدون فرسودگی',
+          definition: 'یادگیری فعال یعنی درگیر کردن مغز با پرسش‌گری، بازیابی اطلاعات و خلاصه‌سازی به جای روخوانی منفعلانه.',
+          science: 'پژوهش‌های علوم اعصاب یادگیری نشان می‌دهند «اثر بازیابی» (Retrieval Practice) و فاصله‌گذاری زمانی، مسیرهای عصبی حافظه بلندمدت را تقویت می‌کنند.',
+          mechanism: 'قشر پیش‌پیشانی مغز که مسئول برنامه‌ریزی و کنترل توجه است، در نوجوانی در حال تکامل است؛ بنابراین تقسیم زمان به بازه‌های کوتاه (مثلاً ۲۵ دقیقه) کارایی بسیار بیشتری دارد.',
+          example: 'به جای سه بار خواندن یک صفحه زیست‌شناسی، کتاب را می‌بندی و سه سؤال کلیدی از آن صفحه را از حافظه پاسخ می‌دهی.',
+          steps: [
+            '۱. حذف عوامل حواس‌پرتی (گوشی در اتاق دیگر یا حالت بی‌صدا)',
+            '۲. انتخاب یک هدف مشخص برای ۲۵ دقیقه آینده',
+            '۳. مطالعه فعال و یادداشت‌برداری به زبان خودت',
+            '۴. استراحت ۵ دقیقه‌ای بدون صفحه نمایش و سپس مرور سریع.'
+          ],
+          mistakes: 'مطالعه طولانی‌مدت بدون استراحت، چندوظیفگی (Multitasking) با شبکه‌های اجتماعی و قضاوت هوش خود بر اساس سرعت یادگیری.',
+          whenSeekHelp: 'اگر با وجود تلاش منظم، دشواری شدید و مداوم در خواندن، نوشتن یا تمرکز داری، ارزیابی توسط مشاور تحصیلی یا متخصص یادگیری مفید است.',
+          sources: 'Brown, P. C., Roediger, H. L., & McDaniel, M. A. (2014). Make It Stick: The Science of Successful Learning.',
+          scenario: {
+            prompt: 'فردا آزمون تاریخ داری و فقط یک ساعت وقت برای مرور مانده است. کدام روش از نظر علوم شناختی اثربخش‌تر است؟',
+            options: [
+              { text: 'سریع از روی تمام صفحات کتاب روخوانی کنی.', feedback: 'روخوانی سریع توهم آشنایی ایجاد می‌کند اما بازیابی در جلسه آزمون را تقویت نمی‌کند.', score: 1 },
+              { text: 'سرفصل‌ها را ببینی، کتاب را ببندی و هرچه یادت می‌آید روی کاغذ بنویسی، سپس جاهای خالی را چک کنی.', feedback: 'آفرین! بازیابی فعال (Active Recall) مؤثرترین روش تثبیت حافظه است.', score: 3 },
+              { text: 'همزمان با گوش دادن به موسیقی باکلام و چک کردن پیام‌ها جزوه بخوانی.', feedback: 'توجه تقسیم‌شده ظرفیت حافظه کاری را به شدت کاهش می‌دهد.', score: 1 }
+            ]
+          }
+        },
+        {
+          id: 'sk_self_esteem',
+          category: 'عزت نفس و اعتمادبه‌نفس',
+          title: 'تفاوت عزت نفس با اعتمادبه‌نفس و مقابله با مقایسه اجتماعی',
+          definition: 'اعتمادبه‌نفس باور به توانایی انجام یک کار است، اما عزت نفس یعنی ارزش قائل شدن برای خود به عنوان یک انسان، حتی زمانی که اشتباه می‌کنیم.',
+          science: 'نظریه خودمختاری (Deci & Ryan) و روان‌شناسی انسان‌گرای کارل راجرز نشان می‌دهند ارزش وجودی انسان مشروط به نمره یا تأیید شبکه‌های اجتماعی نیست.',
+          mechanism: 'در شبکه‌های اجتماعی ما «پشت صحنه» زندگی خود را با «ویترین گلچین‌شده» دیگران مقایسه می‌کنیم که باعث افت غیرواقعی عزت نفس می‌شود.',
+          example: 'وقتی عکس‌ها یا موفقیت‌های هم‌سن‌وسالانت را می‌بینی، احساس می‌کنی از همه عقب‌تری.',
+          steps: [
+            '۱. یادآوری اینکه شبکه‌های اجتماعی فقط بخش گزینش‌شده زندگی افراد را نشان می‌دهند',
+            '۲. ثبت روزانه یک پیشرفت کوچک شخصی (مقایسه خود امروز با خود دیروز)',
+            '۳. شناسایی نقاط قوت منحصربه‌فرد در دفترچه خودشناسی',
+            '۴. جایگزینی «من باید کامل باشم» با «من در حال یادگیری هستم».'
+          ],
+          mistakes: 'وابسته کردن تمام ارزش خود به نمره امتحان، ظاهر فیزیکی یا تعداد پسندها (لایک‌ها).',
+          whenSeekHelp: 'اگر احساس بی‌ارزشی عمیق یا انزوای شدید داری، گفت‌وگو با یک مشاور یا روان‌شناس نوجوان بسیار کمک‌کننده است.',
+          sources: 'Deci, E. L., & Ryan, R. M. Self-Determination Theory; Rogers, C. On Becoming a Person.',
+          scenario: {
+            prompt: 'در یک مسابقه یا پروژه کلاسی نتیجه دلخواهت را نگرفتی و یکی از هم‌کلاسی‌ها رتبه اول شد. چه واکنشی نشان‌دهنده عزت نفس سالم است؟',
+            options: [
+              { text: 'بگویی: «من کلاً آدم بی‌استعدادی هستم و دیگه شرکت نمی‌کنم.»', feedback: 'این تعمیم یک شکست مقطعی به کل هویت توست.', score: 1 },
+              { text: 'بگویی: «نتیجه این بار دلخواهم نبود، اما تلاشم ارزشمند بود. ببینم از روش دوستم چه نکته‌ای می‌تونم یاد بگیرم.»', feedback: 'بسیار عالی! هم ارزش خودت را حفظ کردی و هم از نگرش رشد برای یادگیری استفاده کردی.', score: 3 },
+              { text: 'موفقیت هم‌کلاسی‌ات را بی‌ارزش و شانسی جلوه دهی.', feedback: 'کوچک کردن دیگران عزت نفس واقعی ایجاد نمی‌کند.', score: 1 }
+            ]
+          }
+        }
+      ];
+
+      const CAREER_PATHS = [
+        {
+          id: 'path_stem',
+          field: 'علوم پایه، مهندسی و فناوری (ریاضی و تجربی)',
+          interests: ['تحلیلی و علمی', 'فنی و فناوری'],
+          description: 'مناسب افرادی که از کشف روابط منطقی، حل مسئله، آزمایش علمی، برنامه‌نویسی و ساخت سیستم‌های نوین لذت می‌برند.',
+          environments: 'آزمایشگاه‌های پژوهشی، شرکت‌های فناوری، مراکز مهندسی، بیمارستان‌ها و محیط‌های داده‌محور.',
+          skillsNeeded: 'تفکر تحلیلی، حل مسئله، صبر در آزمون و خطا، سواد دیجیتال و کار تیمی.',
+          exploratoryActivities: [
+            'شرکت در یک دوره مقدماتی الگوریتم و برنامه‌نویسی (مثل Python یا Scratch)',
+            'انجام یک پروژه علمی کوچک خانگی یا شرکت در پژوهش‌سرای دانش‌آموزی',
+            'مصاحبه با یک دانشجوی مهندسی یا علوم پایه درباره چالش‌های واقعی رشته‌اش'
+          ],
+          limitations: 'موفقیت در این مسیر علاوه بر علاقه، نیازمند پشتکار در دروس پایه و یادگیری مستمر مهارت‌های عملی است.'
+        },
+        {
+          id: 'path_humanities',
+          field: 'علوم انسانی، روان‌شناسی، حقوق و مدیریت',
+          interests: ['اجتماعی و همدلانه', 'کلامی و رهبری'],
+          description: 'مناسب افرادی که به درک رفتار انسان، جامعه، ارتباطات مؤثر، قانون، اقتصاد و هدایت گروه‌ها علاقه‌مندند.',
+          environments: 'مراکز مشاوره، سازمان‌های اجتماعی، دفاتر حقوقی، رسانه‌ها، استارتاپ‌ها و مدیریت پروژه‌ها.',
+          skillsNeeded: 'گوش دادن فعال، تفکر انتقادی، نوشتار و بیان شفاف، همدلی و اخلاق حرفه‌ای.',
+          exploratoryActivities: [
+            'مسئولیت گرفتن در شورای دانش‌آموزی یا مدیریت یک رویداد مدرسه',
+            'مطالعه کتاب‌های معتبر روان‌شناسی رشد یا جامعه و نوشتن خلاصه تحلیلی',
+            'تمرین مناظره علمی و گفت‌وگوی سازنده با همسالان'
+          ],
+          limitations: 'برخلاف تصور رایج، علوم انسانی نیازمند قدرت تحلیل بالا، مطالعه عمیق و پژوهش مستمر است.'
+        },
+        {
+          id: 'path_arts',
+          field: 'هنر، طراحی، رسانه و معماری',
+          interests: ['هنری و خلاقانه', 'فنی و فناوری'],
+          description: 'مناسب افرادی که مفاهیم و احساسات را از طریق تصویر، صدا، فرم، داستان یا طراحی تجربه کاربری بیان می‌کنند.',
+          environments: 'استودیوهای طراحی، سینما و تئاتر، معماری، طراحی بازی و محصولات دیجیتال.',
+          skillsNeeded: 'مشاهده دقیق، خلاقیت، پذیرش بازخورد، تسلط بر ابزارهای هنری یا دیجیتال و پشتکار.',
+          exploratoryActivities: [
+            'ساخت یک نمونه کار کوچک (پورتفولیو) شامل طراحی، داستان کوتاه یا پادکست',
+            'بازدید از نمایشگاه‌های هنری و تحلیل آثار',
+            'آشنایی با طراحی رابط کاربری یا نرم‌افزارهای گرافیکی'
+          ],
+          limitations: 'مسیر هنری نیازمند تمرین مداوم، تاب‌آوری در برابر نقد و ترکیب خلاقیت با مهارت‌های ارتباطی است.'
+        },
+        {
+          id: 'path_sports_health',
+          field: 'علوم ورزشی، تندرستی و تربیت بدنی',
+          interests: ['ورزشی و حرکتی', 'اجتماعی و همدلانه'],
+          description: 'مناسب افرادی که به فیزیولوژی بدن، حرکت، ورزش قهرمانی یا همگانی و ارتقای سلامت جسمی علاقه‌مندند.',
+          environments: 'باشگاه‌های ورزشی، مراکز توان‌بخشی، فدراسیون‌ها و مدارس.',
+          skillsNeeded: 'نظم شخصی، کار گروهی، شناخت آناتومی و تغذیه پایه، و مدیریت هیجان در رقابت.',
+          exploratoryActivities: [
+            'پیگیری منظم یک رشته ورزشی به مدت ۳ ماه و ثبت پیشرفت بدنی',
+            'مطالعه درباره نقش خواب و تغذیه در عملکرد ورزشی نوجوانان',
+            'کمک در برگزاری مسابقات ورزشی مدرسه'
+          ],
+          limitations: 'حفظ تعادل میان تمرینات ورزشی، پیشگیری از آسیب و تحصیل اهمیت کلیدی دارد.'
+        }
+      ];
+
+      const LIBRARY_ARTICLES = [
+        {
+          id: 'art_brain_dev',
+          category: 'رشد مغز و شناخت',
+          title: 'تکامل مغز نوجوان: چرا احساسات شدیدترند و تصمیم‌گیری در حال رشد است؟',
+          author: 'National Institute of Mental Health (NIMH)',
+          year: '۲۰۲۳',
+          evidenceLevel: 'مرور پژوهش‌های تصویربرداری عصبی (شواهد قوی)',
+          summary: 'مغز نوجوان تا حدود ۲۵ سالگی در حال بازسازی و بهینه‌سازی است. سیستم لیمبیک (مرتبط با هیجان و پاداش) سریع‌تر از قشر پیش‌پیشانی (مرتبط با برنامه‌ریزی و کنترل تکانه) رشد می‌کند.',
+          findings: 'این تفاوت سرعت به معنای نقص نیست؛ بلکه مغز نوجوان را برای یادگیری سریع، خلاقیت و انعطاف‌پذیری فوق‌العاده آماده می‌کند، به شرطی که محیط حمایتی فراهم باشد.',
+          limitations: 'تفاوت‌های فردی میان نوجوانان زیاد است و عوامل محیطی، خواب و تغذیه نقش مهمی در این روند دارند.',
+          application: 'وقتی هیجان شدیدی داری، به خودت ۱۰ دقیقه زمان بده تا بخش منطقی مغز فرصت همراهی پیدا کند.',
+          sourceRef: 'NIMH: The Teen Brain: 7 Things to Know (Publication No. 23-MH-8078)'
+        },
+        {
+          id: 'art_who_mental',
+          category: 'سلامت روان نوجوانان',
+          title: 'گزارش جهانی سلامت روان نوجوانان و عوامل محافظت‌کننده',
+          author: 'World Health Organization (WHO)',
+          year: '۲۰۲۲',
+          evidenceLevel: 'گزارش اپیدمیولوژیک جهانی (شواهد قوی)',
+          summary: 'سازمان جهانی بهداشت نشان می‌دهد از هر ۷ نوجوان ۱۰ تا ۱۹ ساله در جهان، حدود ۱ نفر تجربه چالش‌های سلامت روان را دارد که بخش عمده آن قابل پیشگیری و مدیریت است.',
+          findings: 'روابط حمایتی با خانواده، مهارت‌های حل مسئله، خواب کافی و فعالیت بدنی منظم مهم‌ترین عوامل محافظت‌کننده در برابر اضطراب و افسردگی هستند.',
+          limitations: 'این آمار مربوط به میانگین جهانی است و میزان دقیق در هر کشور و منطقه متفاوت است.',
+          application: 'یادگیری مهارت‌های تنظیم هیجان و ارتباط با یک بزرگسال قابل اعتماد، تاب‌آوری تو را به شکل چشمگیری افزایش می‌دهد.',
+          sourceRef: 'WHO: Mental health of adolescents - Global Health Estimates'
+        },
+        {
+          id: 'art_growth_mindset',
+          category: 'انگیزه و یادگیری',
+          title: 'نگرش رشد (Growth Mindset) در برابر نگرش ثابت',
+          author: 'Carol S. Dweck (دانشگاه استنفورد)',
+          year: '۲۰۱۶',
+          evidenceLevel: 'پژوهش‌های تجربی و طولی در روان‌شناسی تربیتی',
+          summary: 'افراد دارای نگرش رشد باور دارند توانایی‌ها و هوش از طریق تلاش، راهبردهای مؤثر و کمک گرفتن قابل توسعه است، نه اینکه ویژگی‌هایی ثابت و تغییرناپذیر باشند.',
+          findings: 'نوجوانانی که با نگرش رشد آموزش می‌بینند، در مواجهه با دروس دشوار کمتر دچار درماندگی می‌شوند و استقامت بیشتری نشان می‌دهند.',
+          limitations: 'نگرش رشد به معنای انکار تفاوت‌های فردی یا کافی بودن «تلاش بدون راهبرد صحیح» نیست.',
+          application: 'به جای گفتن «من ریاضی بلد نیستم»، از عبارت «من هنوز این مبحث ریاضی را یاد نگرفته‌ام» استفاده کن.',
+          sourceRef: 'Dweck, C. S. (2006/2016). Mindset: The New Psychology of Success. APA.'
+        },
+        {
+          id: 'art_sleep_learning',
+          category: 'خواب و سلامت شناختی',
+          title: 'تأثیر خواب نوجوانان بر تثبیت حافظه و تنظیم خلق‌وخو',
+          author: 'American Psychological Association (APA) & CDC',
+          year: '۲۰۲۳',
+          evidenceLevel: 'مطالعات بالینی و آزمایشگاهی خواب',
+          summary: 'در دوران بلوغ، ساعت زیستی بدن (ریتم شبانه‌روزی) به طور طبیعی کمی به عقب می‌افتد، در حالی که نیاز مغز به ۸ تا ۱۰ ساعت خواب شبانه همچنان پابرجاست.',
+          findings: 'کم‌خوابی مزمن توجه پایدار، کنترل هیجان و تثبیت اطلاعات در هیپوکامپ مغز را کاهش می‌دهد.',
+          limitations: 'استفاده از صفحه‌نمایش‌های پرنور قبل از خواب ترشح ملاتونین را به تأخیر می‌اندازد.',
+          application: 'کاهش نور صفحه گوشی ۴۵ دقیقه قبل از خواب و حفظ ساعت بیداری ثابت، تمرکز روزانه را بهبود می‌بخشد.',
+          sourceRef: 'APA Monitor on Psychology: Teen Sleep and Cognitive Functioning.'
+        },
+        {
+          id: 'art_erikson_identity',
+          category: 'نظریه‌های روان‌شناسی رشد',
+          title: 'شکل‌گیری هویت در برابر سردرگمی نقش در نوجوانی',
+          author: 'Erik Erikson (نظریه رشد روانی-اجتماعی)',
+          year: '۱۹۶۸',
+          evidenceLevel: 'نظریه کلاسیک بنیادین در روان‌شناسی رشد',
+          summary: 'اریکسون نوجوانی را مرحله کاوش ارزش‌ها، باورها، علایق و پاسخ به پرسش «من کیستم و به کجا می‌روم؟» می‌داند.',
+          findings: 'تجربه کردن نقش‌ها و علایق مختلف در یک فضای امن و بدون قضاوت، به شکل‌گیری هویت منسجم و سالم کمک می‌کند.',
+          limitations: 'روند شکل‌گیری هویت در فرهنگ‌های مختلف و در دنیای دیجیتال امروزی پیچیده‌تر و طولانی‌تر از گذشته است.',
+          application: 'نگران نباش اگر هنوز همه پاسخ‌ها را نداری؛ کاوش و امتحان کردن مسیرهای سالم بخشی طبیعی از رشد توست.',
+          sourceRef: 'Erikson, E. H. (1968). Identity: Youth and Crisis.'
+        }
+      ];
+
+      /* ==========================================================================
+         4. APPLICATION STATE
+         ========================================================================== */
+      const state = {
+        route: 'home',
+        profile: null,
+        moodLogs: [],
+        assessments: [],
+        exercises: [],
+        goals: [],
+        strengths: [],
+        bookmarks: [],
+        activeQuiz: null,
+        selfTab: 'tests',
+        skillsFilter: 'همه',
+        libSearch: '',
+        libCategory: 'همه',
+        libOnlyBookmarks: false
+      };
+
+      const loadLocalData = () => {
+        try {
+          const p = localStorage.getItem(LS_KEYS.PROFILE);
+          state.profile = p ? JSON.parse(p) : null;
+          const b = localStorage.getItem(LS_KEYS.BOOKMARKS);
+          state.bookmarks = b ? JSON.parse(b) : [];
+          const q = localStorage.getItem(LS_KEYS.ACTIVE_TEST);
+          state.activeQuiz = q ? JSON.parse(q) : null;
+        } catch (e) {
+          state.profile = null;
+          state.bookmarks = [];
+          state.activeQuiz = null;
+        }
+      };
+
+      const saveProfile = (profileObj) => {
+        state.profile = profileObj;
+        localStorage.setItem(LS_KEYS.PROFILE, JSON.stringify(profileObj));
+        updateHeaderUserBadge();
+      };
+
+      const updateHeaderUserBadge = () => {
+        const el = document.getElementById('header-age-badge');
+        if (!el) return;
+        if (state.profile) {
+          const name = state.profile.nickname ? state.profile.nickname : 'کاوشگر سلف‌آپ';
+          el.textContent = `${name} (${toPersianDigits(state.profile.ageGroup)} سال)`;
+        } else {
+          el.textContent = 'سلف‌آپ';
+        }
+      };
+
+      const refreshAllStores = async () => {
+        state.moodLogs = (await dbGetAll('moodLogs')).sort((a, b) => b.timestamp - a.timestamp);
+        state.assessments = (await dbGetAll('assessments')).sort((a, b) => b.timestamp - a.timestamp);
+        state.exercises = (await dbGetAll('exercises')).sort((a, b) => b.timestamp - a.timestamp);
+        state.goals = (await dbGetAll('goals')).sort((a, b) => b.timestamp - a.timestamp);
+        state.strengths = (await dbGetAll('strengths')).sort((a, b) => b.timestamp - a.timestamp);
+      };
+
+      /* ==========================================================================
+         5. PERSONALIZATION & CALCULATION ENGINE
+         ========================================================================== */
+      const getPersonalizedRecommendation = () => {
+        const latestMood = state.moodLogs[0];
+        const completedSkillIds = new Set(state.exercises.map(e => e.skillId));
+        const nextSkill = SKILLS_MODULES.find(s => !completedSkillIds.has(s.id)) || SKILLS_MODULES[0];
+
+        if (latestMood && (latestMood.emotionId === 'anxiety' || latestMood.emotionId === 'stress')) {
+          return {
+            title: 'پیشنهاد هوشمند بر اساس حال امروز تو',
+            reason: `چون اخیراً احساس «${latestMood.emotionLabel}» با شدت ${toPersianDigits(latestMood.intensity)} از ۱۰ را ثبت کردی، تمرین بازنگری افکار (CBT) می‌تواند به آرام‌تر شدن ذهنت کمک کند.`,
+            actionLabel: 'شروع تمرین بازنگری افکار',
+            route: 'skills',
+            skillId: 'sk_cbt_thoughts'
+          };
+        }
+
+        if (state.assessments.length === 0) {
+          return {
+            title: 'اولین گام خودشناسی علمی',
+            reason: 'هنوز هیچ پرسشنامه خودارزیابی را تکمیل نکرده‌ای. با پاسخ به ۶ سؤال کوتاه، نقاط قوت و ارزش‌های خودت را کاوش کن.',
+            actionLabel: 'شروع پرسشنامه ارزش‌ها',
+            route: 'self',
+            quizId: 'self_values_1'
+          };
+        }
+
+        return {
+          title: `مهارت پیشنهادی برای گروه سنی ${toPersianDigits(state.profile?.ageGroup || '۱۲-۱۸')} سال`,
+          reason: `با توجه به مسیر رشد شخصی تو، یادگیری مهارت «${nextSkill.title}» گام بعدی مناسبی است.`,
+          actionLabel: 'مطالعه و تمرین این مهارت',
+          route: 'skills',
+          skillId: nextSkill.id
+        };
+      };
+
+      const calculateMetrics = () => {
+        // ۱. درصد تکمیل تمرین‌ها (بر اساس ۴ ماژول مهارتی پایه + تمرین‌های ثبت‌شده)
+        const plannedExercises = Math.max(4, state.exercises.length);
+        const completedExercises = state.exercises.length;
+        const exercisePct = Math.min(100, Math.round((completedExercises / plannedExercises) * 100));
+
+        // ۲. میزان تحقق اهداف
+        const totalGoals = state.goals.length;
+        const doneGoals = state.goals.filter(g => g.completed).length;
+        const goalsPct = totalGoals > 0 ? Math.round((doneGoals / totalGoals) * 100) : 0;
+
+        // ۳. تغییر خودارزیابی (مقایسه دو آزمون آخر از یک نوع)
+        let assessmentDelta = null;
+        const valuesTests = state.assessments.filter(a => a.quizId === 'self_values_1');
+        if (valuesTests.length >= 2) {
+          const newest = valuesTests[0].totalScore;
+          const previous = valuesTests[1].totalScore;
+          assessmentDelta = {
+            diff: newest - previous,
+            newDate: valuesTests[0].dateStr,
+            oldDate: valuesTests[1].dateStr
+          };
+        }
+
+        // ۴. توزیع احساسات
+        const moodDist = {};
+        EMOTIONS.forEach(e => { moodDist[e.label] = 0; });
+        state.moodLogs.forEach(log => {
+          moodDist[log.emotionLabel] = (moodDist[log.emotionLabel] || 0) + 1;
+        });
+
+        return {
+          completedExercises,
+          plannedExercises,
+          exercisePct,
+          totalGoals,
+          doneGoals,
+          goalsPct,
+          assessmentDelta,
+          moodDist
+        };
+      };
+
+      /* ==========================================================================
+         6. ROUTING & NAVIGATION
+         ========================================================================== */
+      const navigateTo = (route) => {
+        state.route = route;
+        // Update desktop sidebar active state
+        document.querySelectorAll('#desktop-nav-list .nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.route === route);
+        });
+        // Update mobile bottom nav active state
+        document.querySelectorAll('.bottom-nav .bnav-btn[data-route]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.route === route);
+        });
+        renderCurrentPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      /* ==========================================================================
+         7. PAGE RENDERERS
+         ========================================================================== */
+      const renderCurrentPage = () => {
+        const container = document.getElementById('app-content');
+        if (!container) return;
+
+        switch (state.route) {
+          case 'home': renderHomePage(container); break;
+          case 'mood': renderMoodPage(container); break;
+          case 'self': renderSelfPage(container); break;
+          case 'skills': renderSkillsPage(container); break;
+          case 'talent': renderTalentPage(container); break;
+          case 'library': renderLibraryPage(container); break;
+          case 'progress': renderProgressPage(container); break;
+          case 'settings': renderSettingsPage(container); break;
+          default: renderHomePage(container);
+        }
+      };
+
+      /* -------------------- PAGE 1: HOME -------------------- */
+      const renderHomePage = (container) => {
+        const nick = state.profile?.nickname ? state.profile.nickname : 'دوست من';
+        const ageGroup = state.profile?.ageGroup || '۱۲-۱۸';
+        const rec = getPersonalizedRecommendation();
+        const metrics = calculateMetrics();
+        const activeGoal = state.goals.find(g => !g.completed) || state.goals[0];
+        const latestMood = state.moodLogs[0];
+
+        container.innerHTML = '';
+
+        // Hero Welcome Card
+        const hero = document.createElement('section');
+        hero.className = 'card mb-2';
+        hero.style.background = 'linear-gradient(135deg, var(--primary-soft), var(--secondary-soft))';
+        hero.innerHTML = `
+          <div class="flex-between">
+            <div>
+              <span class="badge badge-primary mb-1">مسیر رشد گروه سنی ${toPersianDigits(ageGroup)} سال</span>
+              <h1>سلام ${escapeHTML(nick)}! خوش برگشتی</h1>
+              <p class="text-sm text-muted mt-1">«خودت را بشناس، رشد کن، مسیرت را بساز.» — امروز دوست داری روی کدام بخش از خودت تمرکز کنی؟</p>
+            </div>
+            <div class="flex-wrap">
+              <button type="button" class="btn btn-primary" data-nav="mood">ثبت حال امروز</button>
+              ${state.activeQuiz ? `<button type="button" class="btn btn-secondary" data-nav="self">ادامه آزمون ناتمام</button>` : ''}
+            </div>
+          </div>
+        `;
+        container.appendChild(hero);
+
+        // Quick Stats & Current Goal Grid
+        const topGrid = document.createElement('div');
+        topGrid.className = 'grid grid-3 mb-2';
+
+        // Card 1: Current Goal
+        const goalCard = document.createElement('div');
+        goalCard.className = 'card';
+        goalCard.innerHTML = `
+          <div class="flex-between mb-1">
+            <span class="badge badge-accent">هدف فعلی من</span>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="progress">مدیریت اهداف</button>
+          </div>
+          ${activeGoal ? `
+            <h3 class="mt-1">${escapeHTML(activeGoal.title)}</h3>
+            <p class="text-xs text-muted mt-1">وضعیت: ${activeGoal.completed ? 'تکمیل شده' : 'در حال پیگیری'}</p>
+          ` : `
+            <p class="text-sm text-muted mt-1">هنوز هدفی ثبت نکرده‌ای. یک هدف کوچک و قابل دسترس برای این هفته تعیین کن.</p>
+          `}
+        `;
+        topGrid.appendChild(goalCard);
+
+        // Card 2: Today's Mood
+        const moodCard = document.createElement('div');
+        moodCard.className = 'card';
+        moodCard.innerHTML = `
+          <div class="flex-between mb-1">
+            <span class="badge badge-secondary">آخرین وضعیت هیجانی</span>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="mood">ثبت جدید</button>
+          </div>
+          ${latestMood ? `
+            <h3 class="mt-1">${escapeHTML(latestMood.emotionLabel)} (شدت ${toPersianDigits(latestMood.intensity)}/۱۰)</h3>
+            <p class="text-xs text-muted mt-1">ثبت‌شده در ${escapeHTML(latestMood.dateStr)}</p>
+          ` : `
+            <p class="text-sm text-muted mt-1">امروز هنوز احساس خودت را ثبت نکرده‌ای. شناخت احساس اولین قدم مدیریت آن است.</p>
+          `}
+        `;
+        topGrid.appendChild(moodCard);
+
+        // Card 3: Growth Path Progress
+        const progCard = document.createElement('div');
+        progCard.className = 'card';
+        progCard.innerHTML = `
+          <div class="flex-between mb-1">
+            <span class="badge badge-primary">پیشرفت تمرین‌ها</span>
+            <span class="font-bold text-sm">${toPersianDigits(metrics.completedExercises)} تمرین</span>
+          </div>
+          <div class="progress-track mt-2" role="progressbar" aria-valuenow="${metrics.exercisePct}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width:${metrics.exercisePct}%"></div>
+          </div>
+          <p class="text-xs text-muted mt-1">${toPersianDigits(metrics.exercisePct)}٪ از برنامه پایه مهارتی تکمیل شده است.</p>
+        `;
+        topGrid.appendChild(progCard);
+        container.appendChild(topGrid);
+
+        // Personalized Recommendation Card
+        const recCard = document.createElement('section');
+        recCard.className = 'card mb-2';
+        recCard.innerHTML = `
+          <div class="flex-between">
+            <div>
+              <span class="badge badge-primary mb-1">پیشنهاد شخصی‌سازی‌شده روز</span>
+              <h2>${escapeHTML(rec.title)}</h2>
+              <p class="text-sm text-muted mt-1">${escapeHTML(rec.reason)}</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="home-rec-action">${escapeHTML(rec.actionLabel)}</button>
+          </div>
+        `;
+        container.appendChild(recCard);
+
+        // Quick Access Modules Grid
+        const quickSection = document.createElement('section');
+        quickSection.innerHTML = `<h2 class="mb-1">دسترسی سریع به ماژول‌های رشد</h2>`;
+        const qGrid = document.createElement('div');
+        qGrid.className = 'grid grid-4';
+        const modules = [
+          { route: 'self', title: 'خودشناسی و ارزش‌ها', desc: 'آزمون‌های خودارزیابی و کشف نقاط قوت', badge: 'اولویت اول' },
+          { route: 'skills', title: 'مهارت‌های زندگی', desc: 'سناریوهای تعاملی و تمرین‌های CBT و DBT', badge: 'کاربردی' },
+          { route: 'talent', title: 'استعداد و آینده', desc: 'کشف علایق و پیشنهاد فعالیت‌های آزمایشی', badge: 'کاوش آینده' },
+          { route: 'library', title: 'کتابخانه علمی', desc: 'مقالات معتبر روان‌شناسی رشد نوجوان', badge: 'مبتنی بر شواهد' }
+        ];
+        modules.forEach(m => {
+          const item = document.createElement('div');
+          item.className = 'card';
+          item.style.display = 'flex';
+          item.style.flexDirection = 'column';
+          item.style.justifyContent = 'space-between';
+          item.innerHTML = `
+            <div>
+              <span class="badge badge-secondary mb-1">${m.badge}</span>
+              <h3>${m.title}</h3>
+              <p class="text-xs text-muted mt-1 mb-2">${m.desc}</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="${m.route}" style="width:100%;">ورود به بخش</button>
+          `;
+          qGrid.appendChild(item);
+        });
+        quickSection.appendChild(qGrid);
+        container.appendChild(quickSection);
+
+        // Bind events
+        container.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+        });
+        const recBtn = document.getElementById('home-rec-action');
+        if (recBtn) {
+          recBtn.addEventListener('click', () => {
+            if (rec.quizId) startQuiz(rec.quizId);
+            navigateTo(rec.route);
+          });
+        }
+      };
+
+      /* -------------------- PAGE 2: MY MOOD (حال من) -------------------- */
+      const renderMoodPage = (container) => {
+        let selectedEmotion = EMOTIONS[0];
+        let intensity = 5;
+
+        container.innerHTML = `
+          <div class="flex-between mb-2">
+            <div>
+              <h1>حال من و دفترچه تنظیم هیجان</h1>
+              <p class="text-sm text-muted">ثبت بدون قضاوت احساسات به تو کمک می‌کند محرک‌ها را بشناسی و مهارت‌های آرام‌سازی را تمرین کنی.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2 mb-2">
+            <section class="card">
+              <h2 class="mb-1">ثبت احساس امروز</h2>
+              <form id="mood-form" novalidate>
+                <div class="form-group">
+                  <label>الان چه احساسی بیشتر در تو حضور دارد؟</label>
+                  <div class="chip-group" id="emotion-chips"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="mood-intensity">شدت این احساس چقدر است؟ (<span id="intensity-val">${toPersianDigits(5)}</span> از ۱۰)</label>
+                  <input type="range" id="mood-intensity" min="1" max="10" value="5" style="width:100%; accent-color:var(--primary); min-height:36px;">
+                </div>
+
+                <div class="form-group">
+                  <label for="mood-trigger">موقعیت یا علت احتمالی (محرک)</label>
+                  <input type="text" id="mood-trigger" maxlength="100" placeholder="مثلاً: امتحان ریاضی، گفت‌وگو با دوست، کم‌خوابی...">
+                </div>
+
+                <div class="form-group">
+                  <label for="mood-note">یادداشت کوتاه یا فکر همراه با این احساس (اختیاری)</label>
+                  <textarea id="mood-note" maxlength="300" placeholder="بدون قضاوت بنویس چه فکری در ذهنت است..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">ثبت در دفترچه احساسات</button>
+              </form>
+            </section>
+
+            <section class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="badge badge-secondary mb-1">پیشنهاد علمی متناسب با احساس انتخابی</span>
+                <h2 id="mood-advice-title">${selectedEmotion.label}</h2>
+                <p id="mood-advice-text" class="text-sm mt-1">${selectedEmotion.tip}</p>
+
+                <div class="card mt-2" style="background:var(--surface-2);">
+                  <h3>تمرین سریع آرام‌سازی (تنفس جعبه‌ای ۴-۴-۴-۴)</h3>
+                  <p class="text-xs text-muted mt-1">۱. چهار ثانیه از بینی نفس عمیق بکش.<br>۲. چهار ثانیه نفس را نگه دار.<br>۳. چهار ثانیه به آرامی بازدم کن.<br>۴. چهار ثانیه مکث کن و دوباره تکرار کن.</p>
+                  <button type="button" id="breathing-btn" class="btn btn-outline btn-sm mt-2">شروع راهنمای شمارش تنفس</button>
+                  <div id="breathing-status" class="text-sm font-bold mt-1" style="color:var(--primary);" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div class="notice mt-2">
+                <div><strong>یادآوری مهم:</strong> این بخش ابزار خودآگاهی و آموزش مهارت‌های CBT و DBT است و جایگزین تشخیص یا درمان پزشکی نیست.</div>
+              </div>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="flex-between mb-2">
+              <h2>تاریخچه دفترچه احساسات (${toPersianDigits(state.moodLogs.length)} ثبت)</h2>
+              <select id="mood-filter" style="width:auto; min-width:160px;" aria-label="فیلتر بر اساس احساس">
+                <option value="همه">همه احساسات</option>
+                ${EMOTIONS.map(e => `<option value="${e.id}">${e.label}</option>`).join('')}
+              </select>
+            </div>
+            <div id="mood-history-list"></div>
+          </section>
+        `;
+
+        // Render emotion chips
+        const chipsContainer = document.getElementById('emotion-chips');
+        EMOTIONS.forEach((em, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chip ${idx === 0 ? 'selected' : ''}`;
+          btn.textContent = em.label;
+          btn.addEventListener('click', () => {
+            chipsContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedEmotion = em;
+            document.getElementById('mood-advice-title').textContent = em.label;
+            document.getElementById('mood-advice-text').textContent = em.tip;
+          });
+          chipsContainer.appendChild(btn);
+        });
+
+        // Intensity slider
+        const slider = document.getElementById('mood-intensity');
+        slider.addEventListener('input', () => {
+          intensity = Number(slider.value);
+          document.getElementById('intensity-val').textContent = toPersianDigits(intensity);
+        });
+
+        // Breathing helper
+        let breathTimer = null;
+        const breathBtn = document.getElementById('breathing-btn');
+        const breathStatus = document.getElementById('breathing-status');
+        breathBtn.addEventListener('click', () => {
+          if (breathTimer) {
+            clearInterval(breathTimer);
+            breathTimer = null;
+            breathBtn.textContent = 'شروع راهنمای شمارش تنفس';
+            breathStatus.textContent = '';
+            return;
+          }
+          breathBtn.textContent = 'توقف تمرین تنفس';
+          const phases = ['دم عمیق (۴ ثانیه)...', 'نگه داشتن نفس (۴ ثانیه)...', 'بازدم آرام (۴ ثانیه)...', 'مکث کوتاه (۴ ثانیه)...'];
+          let step = 0;
+          breathStatus.textContent = phases[0];
+          breathTimer = setInterval(() => {
+            step = (step + 1) % phases.length;
+            breathStatus.textContent = phases[step];
+          }, 4000);
+        });
+
+        // Form Submit
+        document.getElementById('mood-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const trigger = sanitizeText(document.getElementById('mood-trigger').value, 100);
+          const note = sanitizeText(document.getElementById('mood-note').value, 300);
+
+          const entry = {
+            id: 'mood_' + Date.now(),
+            emotionId: selectedEmotion.id,
+            emotionLabel: selectedEmotion.label,
+            intensity,
+            trigger: trigger || 'ذکر نشده',
+            note,
+            dateStr: getPersianDate(),
+            shortDate: getShortPersianDate(),
+            timestamp: Date.now()
+          };
+
+          await dbPut('moodLogs', entry);
+          await refreshAllStores();
+          showToast('احساس امروز با موفقیت در دفترچه شخصی ثبت شد.');
+          renderMoodHistory('همه');
+          e.target.reset();
+          slider.value = 5;
+          document.getElementById('intensity-val').textContent = toPersianDigits(5);
+        });
+
+        const renderMoodHistory = (filterVal) => {
+          const listEl = document.getElementById('mood-history-list');
+          const filtered = filterVal === 'همه'
+            ? state.moodLogs
+            : state.moodLogs.filter(m => m.emotionId === filterVal);
+
+          if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="empty-state text-sm text-muted">هنوز موردی در این بخش ثبت نشده است.</div>`;
+            return;
+          }
+
+          listEl.innerHTML = '';
+          filtered.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'card mb-1';
+            row.style.background = 'var(--surface-2)';
+            row.style.padding = '0.85rem';
+            row.innerHTML = `
+              <div class="flex-between">
+                <div>
+                  <span class="badge badge-primary">${escapeHTML(item.emotionLabel)}</span>
+                  <span class="badge badge-accent">شدت: ${toPersianDigits(item.intensity)}/۱۰</span>
+                  <span class="text-xs text-muted" style="margin-right:0.4rem;">${escapeHTML(item.dateStr)}</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-del-mood="${item.id}" aria-label="حذف این ثبت">حذف</button>
+              </div>
+              <div class="text-sm mt-1"><strong>محرک:</strong> ${escapeHTML(item.trigger)}</div>
+              ${item.note ? `<div class="text-xs text-muted mt-1"><strong>یادداشت:</strong> ${escapeHTML(item.note)}</div>` : ''}
+            `;
+            listEl.appendChild(row);
+          });
+
+          listEl.querySelectorAll('[data-del-mood]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const ok = await askConfirmation('حذف ثبت احساس', 'آیا از حذف این یادداشت از دفترچه احساسات مطمئن هستی؟');
+              if (ok) {
+                await dbDelete('moodLogs', btn.dataset.delMood);
+                await refreshAllStores();
+                showToast('یادداشت حذف شد.');
+                renderMoodHistory(document.getElementById('mood-filter').value);
+              }
+            });
+          });
+        };
+
+        document.getElementById('mood-filter').addEventListener('change', (e) => {
+          renderMoodHistory(e.target.value);
+        });
+
+        renderMoodHistory('همه');
+      };
+
+      /* -------------------- PAGE 3: SELF-KNOWLEDGE (خودشناسی) -------------------- */
+      const startQuiz = (quizId) => {
+        const quiz = ASSESSMENTS_DATA.find(q => q.id === quizId);
+        if (!quiz) return;
+        state.activeQuiz = {
+          quizId: quiz.id,
+          step: 0,
+          answers: {}
+        };
+        localStorage.setItem(LS_KEYS.ACTIVE_TEST, JSON.stringify(state.activeQuiz));
+      };
+
+      const renderSelfPage = (container) => {
+        container.innerHTML = `
+          <div class="mb-2">
+            <h1>خودشناسی، ارزش‌ها و نقاط قوت</h1>
+            <p class="text-sm text-muted">هدف خودشناسی برچسب زدن نیست؛ شناختن ارزش‌ها و ویژگی‌هایی است که به تو در انتخاب‌های آگاهانه کمک می‌کنند.</p>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn ${state.selfTab === 'tests' ? 'active' : ''}" data-selftab="tests">آزمون‌های خودارزیابی</button>
+            <button type="button" class="tab-btn ${state.selfTab === 'strengths' ? 'active' : ''}" data-selftab="strengths">دفترچه نقاط قوت و موفقیت‌های کوچک</button>
+            <button type="button" class="tab-btn ${state.selfTab === 'reports' ? 'active' : ''}" data-selftab="reports">گزارش‌های شناخت فردی (${toPersianDigits(state.assessments.length)})</button>
+          </div>
+
+          <div id="self-tab-body"></div>
+        `;
+
+        container.querySelectorAll('[data-selftab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selfTab = btn.dataset.selftab;
+            renderSelfPage(container);
+          });
+        });
+
+        const body = document.getElementById('self-tab-body');
+
+        if (state.selfTab === 'tests') {
+          if (state.activeQuiz) {
+            renderActiveQuizRunner(body);
+          } else {
+            renderAssessmentsCatalog(body);
+          }
+        } else if (state.selfTab === 'strengths') {
+          renderStrengthsJournal(body);
+        } else {
+          renderAssessmentReports(body);
+        }
+      };
+
+      const renderAssessmentsCatalog = (body) => {
+        body.innerHTML = `
+          <div class="notice mb-2">
+            <div><strong>اصل علمی SELF UP:</strong> تمام پرسشنامه‌های این بخش دارای شناسنامه علمی هستند، غیرتشخیصی محسوب می‌شوند و نتیجه هیچ آزمونی حکم قطعی درباره شخصیت یا آینده تو نیست.</div>
+          </div>
+          <div class="grid grid-2" id="quiz-catalog-grid"></div>
+        `;
+        const grid = document.getElementById('quiz-catalog-grid');
+        ASSESSMENTS_DATA.forEach(q => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <span class="badge badge-primary mb-1">شناسنامه علمی معتبر</span>
+            <h3>${q.title}</h3>
+            <p class="text-sm text-muted mt-1">${q.meta.purpose}</p>
+            <ul class="text-xs text-muted mt-2" style="padding-right:1.1rem;">
+              <li><strong>منبع:</strong> ${q.meta.source}</li>
+              <li><strong>تعداد پرسش:</strong> ${toPersianDigits(q.meta.questionsCount)} سؤال</li>
+              <li><strong>محدودیت تفسیر:</strong> ${q.meta.limitation}</li>
+            </ul>
+            <button type="button" class="btn btn-primary mt-2" style="width:100%;" data-start-quiz="${q.id}">شروع آزمون مرحله‌ای</button>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('[data-start-quiz]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            startQuiz(btn.dataset.startQuiz);
+            renderSelfPage(document.getElementById('app-content'));
+          });
+        });
+      };
+
+      const renderActiveQuizRunner = (body) => {
+        const quiz = ASSESSMENTS_DATA.find(q => q.id === state.activeQuiz.quizId);
+        if (!quiz) {
+          state.activeQuiz = null;
+          localStorage.removeItem(LS_KEYS.ACTIVE_TEST);
+          renderAssessmentsCatalog(body);
+          return;
+        }
+
+        const step = state.activeQuiz.step;
+        const total = quiz.questions.length;
+        const currentQ = quiz.questions[step];
+        const savedVal = state.activeQuiz.answers[currentQ.id] || 0;
+        const pct = Math.round(((step + 1) / total) * 100);
+
+        const scaleLabels = [
+          { val: 1, text: '۱ - خیلی کم / مخالفم' },
+          { val: 2, text: '۲ - کم' },
+          { val: 3, text: '۳ - تا حدی' },
+          { val: 4, text: '۴ - زیاد' },
+          { val: 5, text: '۵ - خیلی زیاد / کاملاً موافقم' }
+        ];
+
+        body.innerHTML = `
+          <div class="card">
+            <div class="flex-between mb-1">
+              <span class="badge badge-primary">${quiz.title}</span>
+              <span class="text-xs font-bold">پرسش ${toPersianDigits(step + 1)} از ${toPersianDigits(total)}</span>
+            </div>
+            <div class="progress-track mb-2">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+
+            <h2 class="mb-2">${currentQ.text}</h2>
+
+            <div style="display:flex; flex-direction:column; gap:0.5rem;" id="quiz-options">
+              ${scaleLabels.map(opt => `
+                <button type="button" class="btn ${savedVal === opt.val ? 'btn-primary' : 'btn-outline'}" style="justify-content:flex-start;" data-qval="${opt.val}">
+                  ${opt.text}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex-between mt-3">
+              <button type="button" class="btn btn-outline" id="quiz-pause-btn">توقف و ذخیره موقت</button>
+              <div class="flex-wrap">
+                ${step > 0 ? `<button type="button" class="btn btn-outline" id="quiz-prev-btn">مرحله قبل</button>` : ''}
+                <button type="button" class="btn btn-primary" id="quiz-next-btn">${step === total - 1 ? 'پایان و تحلیل پاسخ‌ها' : 'مرحله بعد'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body.querySelectorAll('[data-qval]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeQuiz.answers[currentQ.id] = Number(btn.dataset.qval);
+            localStorage.setItem(LS_KEYS.ACTIVE_TEST, JSON.stringify(state.activeQuiz));
+            renderActiveQuizRunner(body);
+          });
+        });
+
+        document.getElementById('quiz-pause-btn').addEventListener('click', () => {
+          localStorage.setItem(LS_KEYS.ACTIVE_TEST, JSON.stringify(state.activeQuiz));
+          showToast('پاسخ‌های تو ذخیره موقت شد. هر زمان بخواهی می‌توانی ادامه دهی.');
+          navigateTo('home');
+        });
+
+        const prevBtn = document.getElementById('quiz-prev-btn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            state.activeQuiz.step--;
+            renderActiveQuizRunner(body);
+          });
+        }
+
+        document.getElementById('quiz-next-btn').addEventListener('click', async () => {
+          if (!state.activeQuiz.answers[currentQ.id]) {
+            showToast('لطفاً یکی از گزینه‌ها را انتخاب کن.', 'error');
+            return;
+          }
+          if (step < total - 1) {
+            state.activeQuiz.step++;
+            localStorage.setItem(LS_KEYS.ACTIVE_TEST, JSON.stringify(state.activeQuiz));
+            renderActiveQuizRunner(body);
+          } else {
+            // Calculate and save final report
+            const ans = state.activeQuiz.answers;
+            const scores = Object.values(ans);
+            const totalScore = scores.reduce((a, b) => a + b, 0);
+            const maxScore = total * 5;
+
+            const dimScores = {};
+            quiz.questions.forEach(q => {
+              dimScores[q.dim] = (dimScores[q.dim] || 0) + (ans[q.id] || 0);
+            });
+
+            const sortedDims = Object.entries(dimScores).sort((a, b) => b[1] - a[1]);
+            const topStrength = sortedDims[0][0];
+            const growthArea = sortedDims[sortedDims.length - 1][0];
+
+            const resultObj = {
+              id: 'res_' + Date.now(),
+              quizId: quiz.id,
+              quizTitle: quiz.title,
+              totalScore,
+              maxScore,
+              dimScores,
+              topStrength,
+              growthArea,
+              dateStr: getPersianDate(),
+              timestamp: Date.now()
+            };
+
+            await dbPut('assessments', resultObj);
+            state.activeQuiz = null;
+            localStorage.removeItem(LS_KEYS.ACTIVE_TEST);
+            await refreshAllStores();
+            state.selfTab = 'reports';
+            showToast('تحلیل خودارزیابی آماده شد!');
+            renderSelfPage(document.getElementById('app-content'));
+          }
+        });
+      };
+
+      const renderStrengthsJournal = (body) => {
+        body.innerHTML = `
+          <div class="grid grid-2">
+            <div class="card">
+              <h2 class="mb-1">ثبت موفقیت کوچک یا نقطه قوت</h2>
+              <p class="text-xs text-muted mb-2">ثبت موفقیت‌های روزمره (حتی کوچک) به تقویت خودباوری و دیدگاه مثبت کمک می‌کند.</p>
+              <form id="strength-form" novalidate>
+                <div class="form-group">
+                  <label for="str-title">امروز چه کار مثبتی انجام دادی یا چه نقطه قوتی در خودت دیدی؟ *</label>
+                  <input type="text" id="str-title" maxlength="100" required placeholder="مثلاً: با وجود استرس در کلاس نظر دادم / به دوستم کمک کردم">
+                </div>
+                <div class="form-group">
+                  <label for="str-tag">این موفقیت به کدام ویژگی تو مربوط است؟</label>
+                  <select id="str-tag">
+                    <option value="پشتکار و تلاش">پشتکار و تلاش</option>
+                    <option value="شجاعت و جرئت‌مندی">شجاعت و جرئت‌مندی</option>
+                    <option value="همدلی و مهربانی">همدلی و مهربانی</option>
+                    <option value="خلاقیت و کنجکاوی">خلاقیت و کنجکاوی</option>
+                    <option value="مسئولیت‌پذیری">مسئولیت‌پذیری</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">افزودن به دفترچه من</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="mb-1">موفقیت‌ها و نقاط قوت ثبت‌شده (${toPersianDigits(state.strengths.length)})</h2>
+              <div id="strengths-list"></div>
+            </div>
+          </div>
+        `;
+
+        const renderList = () => {
+          const list = document.getElementById('strengths-list');
+          if (state.strengths.length === 0) {
+            list.innerHTML = `<div class="empty-state text-sm text-muted">هنوز موردی ثبت نشده است. اولین موفقیت کوچک امروزت را بنویس!</div>`;
+            return;
+          }
+          list.innerHTML = '';
+          state.strengths.forEach(s => {
+            const el = document.createElement('div');
+            el.className = 'card mb-1';
+            el.style.background = 'var(--surface-2)';
+            el.style.padding = '0.75rem';
+            el.innerHTML = `
+              <div class="flex-between">
+                <span class="badge badge-secondary">${escapeHTML(s.tag)}</span>
+                <button type="button" class="btn btn-outline btn-sm" data-del-str="${s.id}">حذف</button>
+              </div>
+              <p class="text-sm font-bold mt-1">${escapeHTML(s.title)}</p>
+              <span class="text-xs text-muted">${escapeHTML(s.dateStr)}</span>
+            `;
+            list.appendChild(el);
+          });
+
+          list.querySelectorAll('[data-del-str]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const ok = await askConfirmation('حذف مورد', 'آیا از حذف این یادداشت مطمئن هستی؟');
+              if (ok) {
+                await dbDelete('strengths', btn.dataset.delStr);
+                await refreshAllStores();
+                showToast('مورد حذف شد.');
+                renderList();
+              }
+            });
+          });
+        };
+
+        document.getElementById('strength-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = sanitizeText(document.getElementById('str-title').value, 100);
+          const tag = document.getElementById('str-tag').value;
+          if (!title) {
+            showToast('لطفاً متن نقطه قوت یا موفقیت خود را بنویس.', 'error');
+            return;
+          }
+          await dbPut('strengths', {
+            id: 'str_' + Date.now(),
+            title,
+            tag,
+            dateStr: getPersianDate(),
+            timestamp: Date.now()
+          });
+          await refreshAllStores();
+          e.target.reset();
+          showToast('در دفترچه نقاط قوت ثبت شد.');
+          renderList();
+        });
+
+        renderList();
+      };
+
+      const renderAssessmentReports = (body) => {
+        if (state.assessments.length === 0) {
+          body.innerHTML = `
+            <div class="empty-state">
+              <h3>هنوز گزارشی ثبت نشده است</h3>
+              <p class="text-sm text-muted mt-1 mb-2">با تکمیل یکی از آزمون‌های خودارزیابی، گزارش تحلیل نقاط قوت و زمینه‌های رشد تو اینجا نمایش داده می‌شود.</p>
+              <button type="button" class="btn btn-primary" id="go-to-tests-btn">مشاهده آزمون‌ها</button>
+            </div>
+          `;
+          document.getElementById('go-to-tests-btn').addEventListener('click', () => {
+            state.selfTab = 'tests';
+            renderSelfPage(document.getElementById('app-content'));
+          });
+          return;
+        }
+
+        const dimNames = {
+          growth: 'نگرش رشد',
+          values: 'تصمیم‌گیری مبتنی بر ارزش',
+          emotion: 'تنظیم هیجان',
+          compassion: 'خودشفقتی',
+          autonomy: 'استقلال و جرئت‌مندی',
+          curiosity: 'کنجکاوی و کاوش'
+        };
+
+        body.innerHTML = '';
+        state.assessments.forEach(res => {
+          const card = document.createElement('div');
+          card.className = 'card mb-2';
+          const topLabel = dimNames[res.topStrength] || res.topStrength;
+          const growthLabel = dimNames[res.growthArea] || res.growthArea;
+
+          card.innerHTML = `
+            <div class="flex-between mb-1">
+              <div>
+                <span class="badge badge-primary">${escapeHTML(res.dateStr)}</span>
+                <h3 class="mt-1">${escapeHTML(res.quizTitle)}</h3>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-del-res="${res.id}">حذف گزارش</button>
+            </div>
+            <div class="grid grid-2 mt-2">
+              <div class="card" style="background:var(--success-soft); padding:0.85rem;">
+                <span class="text-xs font-bold">بُعد برجسته فعلی:</span>
+                <h3 class="mt-1">${escapeHTML(topLabel)}</h3>
+                <p class="text-xs mt-1">این حوزه یکی از نقاط اتکای فعلی تو در پاسخ‌ها بوده است.</p>
+              </div>
+              <div class="card" style="background:var(--accent-soft); padding:0.85rem;">
+                <span class="text-xs font-bold">زمینه قابل توسعه:</span>
+                <h3 class="mt-1">${escapeHTML(growthLabel)}</h3>
+                <p class="text-xs mt-1">پیشنهاد می‌شود تمرین‌های مرتبط با این بخش را در ماژول مهارت‌ها دنبال کنی.</p>
+              </div>
+            </div>
+            <p class="text-xs text-muted mt-2">امتیاز کل خودارزیابی: ${toPersianDigits(res.totalScore)} از ${toPersianDigits(res.maxScore)} — یادآوری: این نتیجه یک تصویر موقت از پاسخ‌های توست و برچسب دائمی نیست.</p>
+          `;
+          body.appendChild(card);
+        });
+
+        body.querySelectorAll('[data-del-res]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const ok = await askConfirmation('حذف گزارش آزمون', 'آیا از حذف این نتیجه آزمون مطمئن هستی؟');
+            if (ok) {
+              await dbDelete('assessments', btn.dataset.delRes);
+              await refreshAllStores();
+              showToast('گزارش حذف شد.');
+              renderAssessmentReports(body);
+            }
+          });
+        });
+      };
+
+      /* -------------------- PAGE 4: LIFE SKILLS (مهارت‌های زندگی) -------------------- */
+      const renderSkillsPage = (container) => {
+        const categories = ['همه', ...new Set(SKILLS_MODULES.map(s => s.category))];
+        const completedIds = new Set(state.exercises.map(e => e.skillId));
+
+        container.innerHTML = `
+          <div class="flex-between mb-2">
+            <div>
+              <h1>آموزش مهارت‌های زندگی و تمرین عملی</h1>
+              <p class="text-sm text-muted">هر مهارت شامل آموزش علمی، مثال واقعی، سناریوی تعاملی و ثبت تجربه عملی است.</p>
+            </div>
+          </div>
+
+          <div class="chip-group mb-2" id="skills-cat-chips">
+            ${categories.map(cat => `
+              <button type="button" class="chip ${state.skillsFilter === cat ? 'selected' : ''}" data-skcat="${cat}">${cat}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-2" id="skills-grid"></div>
+        `;
+
+        container.querySelectorAll('[data-skcat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.skillsFilter = btn.dataset.skcat;
+            renderSkillsPage(container);
+          });
+        });
+
+        const grid = document.getElementById('skills-grid');
+        const filtered = state.skillsFilter === 'همه'
+          ? SKILLS_MODULES
+          : SKILLS_MODULES.filter(s => s.category === state.skillsFilter);
+
+        filtered.forEach(skill => {
+          const isDone = completedIds.has(skill.id);
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.display = 'flex';
+          card.style.flexDirection = 'column';
+          card.style.justifyContent = 'space-between';
+
+          card.innerHTML = `
+            <div>
+              <div class="flex-between mb-1">
+                <span class="badge badge-primary">${skill.category}</span>
+                ${isDone ? `<span class="badge badge-secondary">تمرین انجام شد</span>` : `<span class="badge badge-accent">در انتظار تمرین</span>`}
+              </div>
+              <h3>${skill.title}</h3>
+              <p class="text-sm text-muted mt-1">${skill.definition}</p>
+              <div class="card mt-2 mb-2" style="background:var(--surface-2); padding:0.75rem;">
+                <span class="text-xs font-bold">مثال واقعی زندگی نوجوان:</span>
+                <p class="text-xs text-muted mt-1">${skill.example}</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;" data-open-skill="${skill.id}">مطالعه کامل، سناریو و ثبت تمرین</button>
+          `;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('[data-open-skill]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openSkillDetailModal(btn.dataset.openSkill);
+          });
+        });
+      };
+
+      const openSkillDetailModal = (skillId) => {
+        const skill = SKILLS_MODULES.find(s => s.id === skillId);
+        if (!skill) return;
+
+        const modal = document.getElementById('detail-modal');
+        const titleEl = document.getElementById('detail-modal-title');
+        const bodyEl = document.getElementById('detail-modal-body');
+
+        titleEl.textContent = skill.title;
+        bodyEl.innerHTML = `
+          <div class="mb-2">
+            <span class="badge badge-primary mb-1">${skill.category}</span>
+            <p class="text-sm"><strong>توضیح علمی و سازوکار:</strong> ${skill.science} ${skill.mechanism}</p>
+          </div>
+
+          <div class="card mb-2" style="background:var(--surface-2);">
+            <h3>مراحل اجرای عملی</h3>
+            <ul class="text-sm mt-1" style="padding-right:1.2rem;">
+              ${skill.steps.map(st => `<li>${st}</li>`).join('')}
+            </ul>
+            <p class="text-xs text-muted mt-2"><strong>خطاهای رایج:</strong> ${skill.mistakes}</p>
+          </div>
+
+          <div class="card mb-2" style="border-color:var(--primary);">
+            <span class="badge badge-accent mb-1">سناریوی تعاملی تصمیم‌گیری</span>
+            <p class="text-sm font-bold mb-2">${skill.scenario.prompt}</p>
+            <div style="display:flex; flex-direction:column; gap:0.45rem;" id="scenario-opts">
+              ${skill.scenario.options.map((opt, idx) => `
+                <button type="button" class="btn btn-outline" style="justify-content:flex-start; text-align:right; height:auto; padding:0.65rem;" data-sc-idx="${idx}">
+                  ${opt.text}
+                </button>
+              `).join('')}
+            </div>
+            <div id="scenario-feedback" class="notice mt-2 hidden"></div>
+          </div>
+
+          <form id="complete-exercise-form" class="card mb-2" style="background:var(--success-soft);">
+            <h3>ثبت تجربه و تکمیل تمرین</h3>
+            <div class="form-group mt-1">
+              <label for="ex-reflection">پس از خواندن و تمرین این مهارت، چه نکته‌ای برای خودت یادداشت می‌کنی؟ *</label>
+              <textarea id="ex-reflection" maxlength="250" required placeholder="مثلاً: دفعه بعد قبل از جواب دادن به پیام، ۳ ثانیه مکث می‌کنم..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">ثبت تکمیل تمرین در کارنامه رشد</button>
+          </form>
+
+          <div class="text-xs text-muted">
+            <p><strong>زمان مراجعه به متخصص:</strong> ${skill.whenSeekHelp}</p>
+            <p class="mt-1"><strong>منابع علمی:</strong> ${skill.sources}</p>
+          </div>
+        `;
+
+        modal.classList.add('open');
+
+        bodyEl.querySelectorAll('[data-sc-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.scIdx);
+            const chosen = skill.scenario.options[idx];
+            const fb = document.getElementById('scenario-feedback');
+            fb.classList.remove('hidden');
+            fb.className = `notice mt-2 ${chosen.score === 3 ? 'notice-success' : 'notice-warning'}`;
+            fb.textContent = chosen.feedback;
+          });
+        });
+
+        document.getElementById('complete-exercise-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const reflection = sanitizeText(document.getElementById('ex-reflection').value, 250);
+          if (!reflection) {
+            showToast('لطفاً تجربه یا برداشت کوتاه خودت را بنویس.', 'error');
+            return;
+          }
+          await dbPut('exercises', {
+            id: 'ex_' + Date.now(),
+            skillId: skill.id,
+            skillTitle: skill.title,
+            reflection,
+            dateStr: getPersianDate(),
+            timestamp: Date.now()
+          });
+          await refreshAllStores();
+          modal.classList.remove('open');
+          showToast('تمرین با موفقیت تکمیل و در پیشرفت من ثبت شد!');
+          renderCurrentPage();
+        });
+      };
+
+      /* -------------------- PAGE 5: TALENT & FUTURE (استعداد و آینده) -------------------- */
+      const renderTalentPage = (container) => {
+        const talentTest = state.assessments.find(a => a.quizId === 'talent_interests_1');
+        let topInterests = state.profile?.interests || [];
+        if (talentTest && talentTest.dimScores) {
+          topInterests = Object.entries(talentTest.dimScores)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 2)
+            .map(x => x[0]);
+        }
+
+        container.innerHTML = `
+          <div class="flex-between mb-2">
+            <div>
+              <h1>کشف علایق، استعدادها و مسیر آینده</h1>
+              <p class="text-sm text-muted">سلف‌آپ آینده تو را پیش‌بینی قطعی نمی‌کند؛ کمک می‌کند علایق فعلی‌ات را بشناسی و فعالیت‌های آزمایشی را امتحان کنی.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="start-talent-quiz-btn">انجام پرسشنامه کاوشگر علایق</button>
+          </div>
+
+          <div class="card mb-2" style="background:linear-gradient(135deg, var(--secondary-soft), var(--primary-soft));">
+            <h2>پروفایل سه بخشی کاوش استعداد تو</h2>
+            <div class="grid grid-3 mt-2">
+              <div class="card">
+                <span class="badge badge-primary mb-1">۱. علایق برجسته</span>
+                <p class="text-sm mt-1">${topInterests.length > 0 ? escapeHTML(topInterests.join(' ، ')) : 'هنوز آزمون علایق تکمیل نشده است. برای شناخت دقیق‌تر، پرسشنامه بالا را انجام بده.'}</p>
+              </div>
+              <div class="card">
+                <span class="badge badge-secondary mb-1">۲. توانایی‌های گزارش‌شده</span>
+                <p class="text-sm mt-1">${state.strengths.length > 0 ? escapeHTML(state.strengths.slice(0, 3).map(s => s.tag).join(' ، ')) : 'ثبت موفقیت‌های کوچک در بخش خودشناسی به شناسایی توانایی‌های عملی تو کمک می‌کند.'}</p>
+              </div>
+              <div class="card">
+                <span class="badge badge-accent mb-1">۳. گام بعدی اکتشافی</span>
+                <p class="text-sm mt-1">انتخاب یک فعالیت آزمایشی کم‌هزینه در این ماه برای سنجش علاقه واقعی در عمل.</p>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="mb-1">مسیرهای تحصیلی، هنری، ورزشی و شغلی</h2>
+          <div class="grid grid-2" id="career-paths-grid"></div>
+        `;
+
+        document.getElementById('start-talent-quiz-btn').addEventListener('click', () => {
+          startQuiz('talent_interests_1');
+          state.selfTab = 'tests';
+          navigateTo('self');
+        });
+
+        const grid = document.getElementById('career-paths-grid');
+        CAREER_PATHS.forEach(path => {
+          const isMatch = path.interests.some(i => topInterests.includes(i));
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="flex-between mb-1">
+              <span class="badge ${isMatch ? 'badge-secondary' : 'badge-primary'}">${isMatch ? 'هم‌راستا با علایق ثبت‌شده تو' : 'مسیر قابل کاوش'}</span>
+            </div>
+            <h3>${path.field}</h3>
+            <p class="text-sm text-muted mt-1">${path.description}</p>
+            <div class="text-xs mt-2">
+              <p><strong>مهارت‌های کلیدی:</strong> ${path.skillsNeeded}</p>
+              <p class="mt-1"><strong>محیط‌های فعالیت:</strong> ${path.environments}</p>
+            </div>
+            <div class="card mt-2" style="background:var(--surface-2); padding:0.75rem;">
+              <span class="text-xs font-bold">فعالیت‌های آزمایشی پیشنهادی برای شناخت تناسب:</span>
+              <ul class="text-xs text-muted mt-1" style="padding-right:1.1rem;">
+                ${path.exploratoryActivities.map(act => `<li>${act}</li>`).join('')}
+              </ul>
+            </div>
+            <p class="text-xs text-muted mt-2"><strong>محدودیت و نکته واقع‌بینانه:</strong> ${path.limitations}</p>
+          `;
+          grid.appendChild(card);
+        });
+      };
+
+      /* -------------------- PAGE 6: SCIENTIFIC LIBRARY (کتابخانه علمی) -------------------- */
+      const renderLibraryPage = (container) => {
+        const categories = ['همه', ...new Set(LIBRARY_ARTICLES.map(a => a.category))];
+
+        container.innerHTML = `
+          <div class="mb-2">
+            <h1>کتابخانه علمی روان‌شناسی و رشد نوجوان</h1>
+            <p class="text-sm text-muted">خلاصه‌های تحلیلی مبتنی بر منابع معتبر جهانی (WHO, NIMH, APA) همراه با ذکر محدودیت‌های پژوهش.</p>
+          </div>
+
+          <div class="card mb-2">
+            <div class="grid grid-3">
+              <div class="form-group" style="margin:0;">
+                <label for="lib-search-input">جست‌وجو در عنوان و محتوا</label>
+                <input type="search" id="lib-search-input" value="${escapeHTML(state.libSearch)}" placeholder="مثلاً: مغز، خواب، نگرش رشد...">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="lib-cat-select">دسته‌بندی موضوعی</label>
+                <select id="lib-cat-select">
+                  ${categories.map(c => `<option value="${c}" ${state.libCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group" style="margin:0; justify-content:flex-end;">
+                <button type="button" id="lib-fav-toggle" class="btn ${state.libOnlyBookmarks ? 'btn-primary' : 'btn-outline'}" style="width:100%;">
+                  فقط نشان‌شده‌ها (${toPersianDigits(state.bookmarks.length)})
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="library-results-list" class="grid grid-2"></div>
+        `;
+
+        const renderArticles = () => {
+          const listEl = document.getElementById('library-results-list');
+          const query = state.libSearch.trim().toLowerCase();
+
+          const filtered = LIBRARY_ARTICLES.filter(art => {
+            const matchCat = state.libCategory === 'همه' || art.category === state.libCategory;
+            const matchFav = !state.libOnlyBookmarks || state.bookmarks.includes(art.id);
+            const matchQuery = !query ||
+              art.title.toLowerCase().includes(query) ||
+              art.summary.toLowerCase().includes(query) ||
+              art.author.toLowerCase().includes(query);
+            return matchCat && matchFav && matchQuery;
+          });
+
+          if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">مقاله‌ای با این فیلتر یا عبارت جست‌وجو پیدا نشد.</div>`;
+            return;
+          }
+
+          listEl.innerHTML = '';
+          filtered.forEach(art => {
+            const isBookmarked = state.bookmarks.includes(art.id);
+            const card = document.createElement('article');
+            card.className = 'card';
+            card.style.display = 'flex';
+            card.style.flexDirection = 'column';
+            card.style.justifyContent = 'space-between';
+
+            card.innerHTML = `
+              <div>
+                <div class="flex-between mb-1">
+                  <span class="badge badge-primary">${art.category}</span>
+                  <span class="text-xs text-muted">${art.year}</span>
+                </div>
+                <h3>${art.title}</h3>
+                <p class="text-xs text-muted mt-1"><strong>منبع:</strong> ${art.author}</p>
+                <p class="text-sm mt-2">${art.summary}</p>
+              </div>
+              <div class="flex-between mt-3">
+                <button type="button" class="btn btn-primary btn-sm" data-read-art="${art.id}">مطالعه تحلیل و یافته‌ها</button>
+                <button type="button" class="btn ${isBookmarked ? 'btn-secondary' : 'btn-outline'} btn-sm" data-bm-art="${art.id}">
+                  ${isBookmarked ? 'نشان‌شده' : 'نشان کردن'}
+                </button>
+              </div>
+            `;
+            listEl.appendChild(card);
+          });
+
+          listEl.querySelectorAll('[data-bm-art]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.bmArt;
+              if (state.bookmarks.includes(id)) {
+                state.bookmarks = state.bookmarks.filter(x => x !== id);
+                showToast('از فهرست علاقه‌مندی‌ها حذف شد.');
+              } else {
+                state.bookmarks.push(id);
+                showToast('به فهرست علاقه‌مندی‌های علمی اضافه شد.');
+              }
+              localStorage.setItem(LS_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+              renderLibraryPage(container);
+            });
+          });
+
+          listEl.querySelectorAll('[data-read-art]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const art = LIBRARY_ARTICLES.find(a => a.id === btn.dataset.readArt);
+              if (!art) return;
+              const modal = document.getElementById('detail-modal');
+              document.getElementById('detail-modal-title').textContent = art.title;
+              document.getElementById('detail-modal-body').innerHTML = `
+                <div class="flex-wrap mb-2">
+                  <span class="badge badge-primary">${art.category}</span>
+                  <span class="badge badge-secondary">${art.evidenceLevel}</span>
+                </div>
+                <p class="text-sm mb-2"><strong>خلاصه علمی:</strong> ${art.summary}</p>
+                <div class="card mb-2" style="background:var(--surface-2);">
+                  <h4>یافته‌های اصلی پژوهش</h4>
+                  <p class="text-sm mt-1">${art.findings}</p>
+                </div>
+                <div class="card mb-2" style="background:var(--success-soft);">
+                  <h4>کاربرد عملی برای نوجوان</h4>
+                  <p class="text-sm mt-1">${art.application}</p>
+                </div>
+                <div class="notice notice-warning mb-2">
+                  <div><strong>محدودیت‌های پژوهش:</strong> ${art.limitations}</div>
+                </div>
+                <p class="text-xs text-muted"><strong>ارجاع علمی معتبر:</strong> ${art.sourceRef}</p>
+              `;
+              modal.classList.add('open');
+            });
+          });
+        };
+
+        document.getElementById('lib-search-input').addEventListener('input', (e) => {
+          state.libSearch = e.target.value;
+          renderArticles();
+        });
+        document.getElementById('lib-cat-select').addEventListener('change', (e) => {
+          state.libCategory = e.target.value;
+          renderArticles();
+        });
+        document.getElementById('lib-fav-toggle').addEventListener('click', () => {
+          state.libOnlyBookmarks = !state.libOnlyBookmarks;
+          renderLibraryPage(container);
+        });
+
+        renderArticles();
+      };
+
+      /* -------------------- PAGE 7: PROGRESS & ANALYTICS (پیشرفت من) -------------------- */
+      const renderProgressPage = (container) => {
+        const metrics = calculateMetrics();
+
+        container.innerHTML = `
+          <div class="flex-between mb-2">
+            <div>
+              <h1>پایش رشد، اهداف و نمودارهای واقعی</h1>
+              <p class="text-sm text-muted">تمامی نمودارها و شاخص‌های این صفحه منحصراً بر اساس داده‌های واقعی ثبت‌شده توسط خودت ساخته می‌شوند.</p>
+            </div>
+            <button type="button" class="btn btn-outline no-print" onclick="window.print()">چاپ کارنامه رشد</button>
+          </div>
+
+          <div class="grid grid-4 mb-2">
+            <div class="card">
+              <span class="text-xs text-muted">تکمیل تمرین‌های مهارتی</span>
+              <h2 class="mt-1">${toPersianDigits(metrics.exercisePct)}٪</h2>
+              <p class="text-xs text-muted">${toPersianDigits(metrics.completedExercises)} از ${toPersianDigits(metrics.plannedExercises)} تمرین</p>
+            </div>
+            <div class="card">
+              <span class="text-xs text-muted">میزان تحقق اهداف</span>
+              <h2 class="mt-1">${toPersianDigits(metrics.goalsPct)}٪</h2>
+              <p class="text-xs text-muted">${toPersianDigits(metrics.doneGoals)} از ${toPersianDigits(metrics.totalGoals)} هدف</p>
+            </div>
+            <div class="card">
+              <span class="text-xs text-muted">تعداد ثبت احساسات</span>
+              <h2 class="mt-1">${toPersianDigits(state.moodLogs.length)}</h2>
+              <p class="text-xs text-muted">در دفترچه حال من</p>
+            </div>
+            <div class="card">
+              <span class="text-xs text-muted">تغییر خودارزیابی</span>
+              <h2 class="mt-1">${metrics.assessmentDelta ? (metrics.assessmentDelta.diff >= 0 ? '+' : '') + toPersianDigits(metrics.assessmentDelta.diff) : 'نیاز به ۲ آزمون'}</h2>
+              <p class="text-xs text-muted">${metrics.assessmentDelta ? 'مقایسه دو دوره اخیر' : 'ثبت یک آزمون دیگر برای مقایسه'}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2 mb-2">
+            <section class="card">
+              <h3 class="mb-1">نمودار روند شدت احساسات ثبت‌شده</h3>
+              <p class="text-xs text-muted mb-2">بر اساس آخرین ثبت‌های دفترچه حال من</p>
+              ${state.moodLogs.length > 0 ? `<div class="chart-box"><canvas id="mood-trend-canvas"></canvas></div>` : `<div class="empty-state text-sm text-muted">برای نمایش نمودار، ابتدا در بخش «حال من» احساس امروزت را ثبت کن.</div>`}
+            </section>
+
+            <section class="card">
+              <h3 class="mb-1">توزیع فراوانی احساسات</h3>
+              <p class="text-xs text-muted mb-2">تعداد دفعات ثبت هر احساس</p>
+              ${state.moodLogs.length > 0 ? `<div class="chart-box"><canvas id="mood-dist-canvas"></canvas></div>` : `<div class="empty-state text-sm text-muted">داده‌ای برای رسم توزیع احساسات وجود ندارد.</div>`}
+            </section>
+          </div>
+
+          <div class="grid grid-2">
+            <section class="card">
+              <h2 class="mb-1">اهداف شخصی من</h2>
+              <form id="goal-form" class="flex-wrap mb-2" novalidate>
+                <input type="text" id="new-goal-input" maxlength="80" placeholder="افزودن هدف جدید (مثلاً: انجام ۲ تمرین مهارت این هفته)" style="flex:1; min-width:200px;">
+                <button type="submit" class="btn btn-primary">افزودن هدف</button>
+              </form>
+              <div id="goals-list"></div>
+            </section>
+
+            <section class="card">
+              <h2 class="mb-1">آمار پژوهشی معتبر (مقایسه علمی)</h2>
+              <div class="card mb-1" style="background:var(--surface-2); padding:0.8rem;">
+                <span class="badge badge-primary mb-1">منبع: سازمان جهانی بهداشت (WHO, 2022)</span>
+                <p class="text-xs">در سطح جهانی، حدود ۱۴٪ از نوجوانان ۱۰ تا ۱۹ سال چالش‌های سلامت روان را تجربه می‌کنند که بخش عمده آن اضطراب و اختلالات خلقی است. (محدودیت: آمار جهانی است و آمار اختصاصی ایران نیست).</p>
+              </div>
+              <div class="card" style="background:var(--surface-2); padding:0.8rem;">
+                <span class="badge badge-secondary mb-1">منبع: آکادمی اطفال آمریکا (AAP)</span>
+                <p class="text-xs">نوجوانانی که حداقل ۸ ساعت خواب منظم شبانه دارند، تمرکز پایدارتر و تنظیم هیجان مؤثرتری در مدرسه نشان می‌دهند.</p>
+              </div>
+            </section>
+          </div>
+        `;
+
+        // Goals logic
+        const renderGoalsList = () => {
+          const list = document.getElementById('goals-list');
+          if (state.goals.length === 0) {
+            list.innerHTML = `<div class="empty-state text-sm text-muted">هنوز هدفی ثبت نکرده‌ای.</div>`;
+            return;
+          }
+          list.innerHTML = '';
+          state.goals.forEach(g => {
+            const row = document.createElement('div');
+            row.className = 'card mb-1';
+            row.style.background = 'var(--surface-2)';
+            row.style.padding = '0.7rem';
+            row.innerHTML = `
+              <div class="flex-between">
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-weight:400; text-decoration:${g.completed ? 'line-through' : 'none'};">
+                  <input type="checkbox" ${g.completed ? 'checked' : ''} data-toggle-goal="${g.id}" style="width:19px; height:19px;">
+                  <span>${escapeHTML(g.title)}</span>
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" data-del-goal="${g.id}">حذف</button>
+              </div>
+            `;
+            list.appendChild(row);
+          });
+
+          list.querySelectorAll('[data-toggle-goal]').forEach(cb => {
+            cb.addEventListener('change', async () => {
+              const goal = state.goals.find(x => x.id === cb.dataset.toggleGoal);
+              if (goal) {
+                goal.completed = cb.checked;
+                await dbPut('goals', goal);
+                await refreshAllStores();
+                showToast(goal.completed ? 'تبریک! هدف تکمیل شد.' : 'وضعیت هدف به‌روز شد.');
+                renderProgressPage(container);
+              }
+            });
+          });
+
+          list.querySelectorAll('[data-del-goal]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const ok = await askConfirmation('حذف هدف', 'آیا از حذف این هدف مطمئن هستی؟');
+              if (ok) {
+                await dbDelete('goals', btn.dataset.delGoal);
+                await refreshAllStores();
+                showToast('هدف حذف شد.');
+                renderProgressPage(container);
+              }
+            });
+          });
+        };
+
+        document.getElementById('goal-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = sanitizeText(document.getElementById('new-goal-input').value, 80);
+          if (!title) {
+            showToast('لطفاً عنوان هدف را وارد کن.', 'error');
+            return;
+          }
+          await dbPut('goals', {
+            id: 'goal_' + Date.now(),
+            title,
+            completed: false,
+            dateStr: getPersianDate(),
+            timestamp: Date.now()
+          });
+          await refreshAllStores();
+          showToast('هدف جدید اضافه شد.');
+          renderProgressPage(container);
+        });
+
+        renderGoalsList();
+
+        // Draw Responsive Canvases
+        if (state.moodLogs.length > 0) {
+          drawCharts();
+        }
+      };
+
+      const drawCharts = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        const textColor = isDark ? '#F2F1F8' : '#1F1D2B';
+        const gridColor = isDark ? '#36334B' : '#E2DFF0';
+
+        // 1. Trend Line Chart
+        const trendCanvas = document.getElementById('mood-trend-canvas');
+        if (trendCanvas) {
+          const rect = trendCanvas.parentElement.getBoundingClientRect();
+          trendCanvas.width = rect.width;
+          trendCanvas.height = rect.height;
+          const ctx = trendCanvas.getContext('2d');
+          const logs = [...state.moodLogs].slice(0, 7).reverse();
+
+          ctx.clearRect(0, 0, trendCanvas.width, trendCanvas.height);
+          const pad = 32;
+          const w = trendCanvas.width - pad * 2;
+          const h = trendCanvas.height - pad * 2;
+
+          // Grid lines
+          ctx.strokeStyle = gridColor;
+          ctx.lineWidth = 1;
+          for (let i = 0; i <= 5; i++) {
+            const y = pad + (h / 5) * i;
+            ctx.beginPath();
+            ctx.moveTo(pad, y);
+            ctx.lineTo(pad + w, y);
+            ctx.stroke();
+          }
+
+          if (logs.length > 0) {
+            ctx.strokeStyle = '#7566B3';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            logs.forEach((log, i) => {
+              const x = logs.length === 1 ? pad + w / 2 : pad + (w / (logs.length - 1)) * i;
+              const y = pad + h - (log.intensity / 10) * h;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            logs.forEach((log, i) => {
+              const x = logs.length === 1 ? pad + w / 2 : pad + (w / (logs.length - 1)) * i;
+              const y = pad + h - (log.intensity / 10) * h;
+              ctx.fillStyle = '#69B8A7';
+              ctx.beginPath();
+              ctx.arc(x, y, 5, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = textColor;
+              ctx.font = '11px Tahoma';
+              ctx.textAlign = 'center';
+              ctx.fillText(toPersianDigits(log.intensity), x, y - 10);
+              ctx.fillText(log.shortDate || '', x, pad + h + 16);
+            });
+          }
+        }
+
+        // 2. Distribution Bar Chart
+        const distCanvas = document.getElementById('mood-dist-canvas');
+        if (distCanvas) {
+          const rect = distCanvas.parentElement.getBoundingClientRect();
+          distCanvas.width = rect.width;
+          distCanvas.height = rect.height;
+          const ctx = distCanvas.getContext('2d');
+
+          const counts = {};
+          state.moodLogs.forEach(l => {
+            const shortName = l.emotionLabel.split(' ')[0];
+            counts[shortName] = (counts[shortName] || 0) + 1;
+          });
+          const entries = Object.entries(counts);
+          const maxVal = Math.max(...entries.map(e => e[1]), 1);
+
+          ctx.clearRect(0, 0, distCanvas.width, distCanvas.height);
+          const pad = 28;
+          const w = distCanvas.width - pad * 2;
+          const h = distCanvas.height - pad * 2;
+          const barW = Math.min(42, (w / entries.length) * 0.6);
+
+          entries.forEach(([label, count], idx) => {
+            const step = w / entries.length;
+            const x = pad + step * idx + (step - barW) / 2;
+            const barH = (count / maxVal) * h;
+            const y = pad + h - barH;
+
+            ctx.fillStyle = idx % 2 === 0 ? '#7566B3' : '#69B8A7';
+            ctx.fillRect(x, y, barW, barH);
+
+            ctx.fillStyle = textColor;
+            ctx.font = '11px Tahoma';
+            ctx.textAlign = 'center';
+            ctx.fillText(toPersianDigits(count), x + barW / 2, y - 6);
+            ctx.fillText(label, x + barW / 2, pad + h + 16);
+          });
+        }
+      };
+
+      /* -------------------- PAGE 8: SETTINGS & DATA (تنظیمات و داده) -------------------- */
+      const renderSettingsPage = (container) => {
+        const p = state.profile || { nickname: '', ageGroup: '15-16' };
+
+        container.innerHTML = `
+          <div class="mb-2">
+            <h1>تنظیمات شخصی و مدیریت حریم خصوصی داده‌ها</h1>
+            <p class="text-sm text-muted">داده‌های تو متعلق به خودت هستند و بدون اجازه به هیچ سرور خارجی ارسال نمی‌شوند.</p>
+          </div>
+
+          <div class="grid grid-2 mb-2">
+            <section class="card">
+              <h2 class="mb-1">ویرایش اطلاعات پروفایل</h2>
+              <form id="settings-profile-form" novalidate>
+                <div class="form-group">
+                  <label for="set-nickname">نام مستعار</label>
+                  <input type="text" id="set-nickname" maxlength="25" value="${escapeHTML(p.nickname || '')}">
+                </div>
+                <div class="form-group">
+                  <label for="set-age">گروه سنی</label>
+                  <select id="set-age">
+                    <option value="12-14" ${p.ageGroup === '12-14' ? 'selected' : ''}>۱۲ تا ۱۴ سال</option>
+                    <option value="15-16" ${p.ageGroup === '15-16' ? 'selected' : ''}>۱۵ تا ۱۶ سال</option>
+                    <option value="17-18" ${p.ageGroup === '17-18' ? 'selected' : ''}>۱۷ تا ۱۸ سال</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">ذخیره تنظیمات پروفایل</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 class="mb-1">پشتیبان‌گیری، خروجی و بازیابی</h2>
+              <p class="text-xs text-muted mb-2">می‌توانی از داده‌های خود فایل پشتیبان بگیری یا گزارش‌هایت را با فرمت استاندارد خروجی بگیری.</p>
+              <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                <button type="button" id="export-json-btn" class="btn btn-secondary">خروجی پشتیبان کامل (JSON)</button>
+                <button type="button" id="export-csv-btn" class="btn btn-outline">خروجی جدول دفترچه احساسات (CSV)</button>
+                <label class="btn btn-outline" style="cursor:pointer; margin:0;">
+                  <span>بازیابی پشتیبان از فایل (JSON Import)</span>
+                  <input type="file" id="import-json-input" accept=".json" class="hidden">
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <section class="card mb-2">
+            <h2 class="mb-1">وضعیت قابلیت‌های آنلاین و هوش مصنوعی</h2>
+            <div class="notice">
+              <div>
+                <strong>شفافیت فنی:</strong> در این نسخه آفلاین و محلی، قابلیت‌های وابسته به اینترنت (مانند همگام‌سازی ابری، گفت‌وگو با هوش مصنوعی و دریافت مقالات آنلاین جدید) غیرفعال هستند تا داده‌های حساس تو در امنیت کامل بمانند.
+              </div>
+            </div>
+          </section>
+
+          <section class="card" style="border-color:var(--warning);">
+            <h2 style="color:#c94a53;">منطقه حساس: پاک‌سازی داده‌ها</h2>
+            <p class="text-sm text-muted mt-1 mb-2">با اجرای این گزینه، تمام یادداشت‌ها، آزمون‌ها، اهداف و تنظیمات ذخیره‌شده روی این مرورگر به طور کامل حذف می‌شوند.</p>
+            <button type="button" id="reset-all-btn" class="btn btn-danger">حذف کامل حساب محلی و بازنشانی برنامه</button>
+          </section>
+        `;
+
+        document.getElementById('settings-profile-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nickname = sanitizeText(document.getElementById('set-nickname').value, 25);
+          const ageGroup = document.getElementById('set-age').value;
+          saveProfile({
+            ...state.profile,
+            nickname,
+            ageGroup
+          });
+          showToast('تنظیمات پروفایل با موفقیت ذخیره شد.');
+        });
+
+        // JSON Export
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          const backup = {
+            app: 'SELF UP',
+            version: '1.0',
+            exportedAt: new Date().toISOString(),
+            profile: state.profile,
+            moodLogs: state.moodLogs,
+            assessments: state.assessments,
+            exercises: state.exercises,
+            goals: state.goals,
+            strengths: state.strengths,
+            bookmarks: state.bookmarks
+          };
+          downloadFile(JSON.stringify(backup, null, 2), `selfup-backup-${Date.now()}.json`, 'application/json');
+          showToast('فایل پشتیبان JSON آماده شد.');
+        });
+
+        // CSV Export
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+          if (state.moodLogs.length === 0) {
+            showToast('هنوز داده‌ای در دفترچه احساسات ثبت نشده است.', 'error');
+            return;
+          }
+          const headers = ['تاریخ', 'احساس', 'شدت', 'محرک', 'یادداشت'];
+          const rows = state.moodLogs.map(m => [
+            `"${m.dateStr}"`,
+            `"${m.emotionLabel}"`,
+            m.intensity,
+            `"${(m.trigger || '').replace(/"/g, '""')}"`,
+            `"${(m.note || '').replace(/"/g, '""')}"`
+          ].join(','));
+          const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+          downloadFile(csvContent, `selfup-moods-${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+          showToast('فایل CSV با پشتیبانی فارسی دانلود شد.');
+        });
+
+        // JSON Import
+        document.getElementById('import-json-input').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const data = JSON.parse(text);
+            if (data.app !== 'SELF UP') {
+              throw new Error('فرمت فایل نامعتبر است');
+            }
+            if (data.profile) saveProfile(data.profile);
+            if (Array.isArray(data.bookmarks)) {
+              state.bookmarks = data.bookmarks;
+              localStorage.setItem(LS_KEYS.BOOKMARKS, JSON.stringify(data.bookmarks));
+            }
+            for (const store of STORES) {
+              if (Array.isArray(data[store])) {
+                for (const item of data[store]) {
+                  if (item && item.id) await dbPut(store, item);
+                }
+              }
+            }
+            await refreshAllStores();
+            showToast('اطلاعات پشتیبان با موفقیت بازیابی شد.');
+            renderSettingsPage(container);
+          } catch (err) {
+            showToast('خطا در خواندن فایل پشتیبان. لطفاً فایل معتبر JSON انتخاب کن.', 'error');
+          }
+        });
+
+        // Full Reset
+        document.getElementById('reset-all-btn').addEventListener('click', async () => {
+          const ok = await askConfirmation(
+            'حذف کامل اطلاعات',
+            'تمام داده‌های شخصی، آزمون‌ها و یادداشت‌های تو برای همیشه پاک خواهند شد. آیا مطمئن هستی؟'
+          );
+          if (ok) {
+            await dbClearAll();
+            state.profile = null;
+            state.moodLogs = [];
+            state.assessments = [];
+            state.exercises = [];
+            state.goals = [];
+            state.strengths = [];
+            state.bookmarks = [];
+            showToast('تمام داده‌ها پاک شدند.');
+            openOnboardingModal();
+          }
+        });
+      };
+
+      const downloadFile = (content, filename, mimeType) => {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      };
+
+      const escapeHTML = (str) => {
+        if (!str) return '';
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      };
+
+      /* ==========================================================================
+         8. ONBOARDING & GLOBAL MODALS
+         ========================================================================== */
+      const openOnboardingModal = () => {
+        const modal = document.getElementById('onboarding-modal');
+        modal.classList.add('open');
+      };
+
+      const setupGlobalEvents = () => {
+        // Theme toggle
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const syncThemeIcons = () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
+          document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
+        };
+        syncThemeIcons();
+
+        themeBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem(LS_KEYS.THEME, isDark ? 'dark' : 'light');
+          syncThemeIcons();
+          if (state.route === 'progress' && state.moodLogs.length > 0) {
+            drawCharts();
+          }
+        });
+
+        // Navigation clicks
+        document.querySelectorAll('[data-route]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.closeModal) {
+              document.getElementById(btn.dataset.closeModal).classList.remove('open');
+            }
+            navigateTo(btn.dataset.route);
+          });
+        });
+
+        // Mobile more drawer
+        document.getElementById('mobile-more-btn').addEventListener('click', () => {
+          document.getElementById('mobile-more-modal').classList.add('open');
+        });
+
+        // Safety modal buttons
+        const openSafety = () => document.getElementById('safety-modal').classList.add('open');
+        document.getElementById('top-safety-btn').addEventListener('click', openSafety);
+        document.getElementById('sidebar-safety-btn').addEventListener('click', openSafety);
+
+        // Close modal buttons
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById(btn.dataset.closeModal).classList.remove('open');
+          });
+        });
+
+        // Onboarding interest chips
+        const obInterests = new Set();
+        document.querySelectorAll('#ob-interests .chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const val = chip.dataset.val;
+            if (obInterests.has(val)) {
+              obInterests.delete(val);
+              chip.classList.remove('selected');
+            } else {
+              obInterests.add(val);
+              chip.classList.add('selected');
+            }
+          });
+        });
+
+        // Onboarding submit
+        document.getElementById('onboarding-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const ageEl = document.getElementById('ob-age');
+          const consentEl = document.getElementById('ob-consent');
+          const ageErr = document.getElementById('ob-age-error');
+          const consentErr = document.getElementById('ob-consent-error');
+
+          let valid = true;
+          if (!ageEl.value) {
+            ageErr.style.display = 'block';
+            ageEl.classList.add('input-error');
+            valid = false;
+          } else {
+            ageErr.style.display = 'none';
+            ageEl.classList.remove('input-error');
+          }
+
+          if (!consentEl.checked) {
+            consentErr.style.display = 'block';
+            valid = false;
+          } else {
+            consentErr.style.display = 'none';
+          }
+
+          if (!valid) return;
+
+          const nickname = sanitizeText(document.getElementById('ob-nickname').value, 25);
+          const initialGoal = sanitizeText(document.getElementById('ob-goal').value, 80);
+
+          saveProfile({
+            nickname,
+            ageGroup: ageEl.value,
+            interests: Array.from(obInterests),
+            createdAt: getPersianDate()
+          });
+
+          if (initialGoal) {
+            await dbPut('goals', {
+              id: 'goal_' + Date.now(),
+              title: initialGoal,
+              completed: false,
+              dateStr: getPersianDate(),
+              timestamp: Date.now()
+            });
+            await refreshAllStores();
+          }
+
+          document.getElementById('onboarding-modal').classList.remove('open');
+          showToast('خوش آمدی! فضای شخصی سلف‌آپ برای تو آماده شد.');
+          navigateTo('home');
+        });
+
+        // Responsive chart redraw on resize
+        window.addEventListener('resize', () => {
+          if (state.route === 'progress' && state.moodLogs.length > 0) {
+            drawCharts();
+          }
+        });
+      };
+
+      /* ==========================================================================
+         9. INITIALIZATION
+         ========================================================================== */
+      const bootstrap = async () => {
+        document.getElementById('persian-date-display').textContent = getPersianDate();
+        loadLocalData();
+        await initDB();
+        await refreshAllStores();
+        updateHeaderUserBadge();
+        setupGlobalEvents();
+
+        if (!state.profile || !state.profile.ageGroup) {
+          openOnboardingModal();
+        }
+        renderCurrentPage();
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+  
+<!-- SELF UP SERVICE WORKER REGISTRATION -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+      try {
+        const swUrl = new URL(
+          "./service-worker.js",
+          document.baseURI
+        );
+
+        const appScope = new URL(
+          "./",
+          document.baseURI
+        );
+
+        await navigator.serviceWorker.register(swUrl.href, {
+          scope: appScope.pathname,
+          updateViaCache: "none"
+        });
+
+        console.log("SELF UP PWA registered successfully.");
+
+      } catch (error) {
+        console.error(
+          "SELF UP PWA registration failed:",
+          error
+        );
+      }
+    });
+  }
+</script>
+</body>
+</html>
